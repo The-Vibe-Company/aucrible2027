@@ -16,7 +16,7 @@
     "html-to-image": "1.11.13",
     "iron-session": "9.0.1",
     "jsqr": "1.4.0",
-    "next": "16.4.2",
+    "next": "16.4.5",
     "postgres": "3.4.9",
     "posthog-js": "1.442.1",
     "qrcode-generator": "1.4.4",
@@ -36,7 +36,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.2",
+    "eslint-config-next": "16.4.5",
     "pngjs": "7.0.0",
     "remotion": "4.0.535",
     "typescript": "^5"
