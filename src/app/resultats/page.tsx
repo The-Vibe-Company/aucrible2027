@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { BandeauRetour } from "@/components/BandeauRetour";
@@ -9,7 +10,11 @@ import { Recommencer } from "@/components/Recommencer";
 import { GrandCamembert } from "@/components/Themes";
 import { lireThemes } from "@/lib/contenu";
 import { lireAujourdhui, lireCandidatsEnLice, lireQuestionsDuCalcul } from "@/lib/publication";
+import { NE_PAS_INDEXER } from "@/lib/site";
 import "./resultats-vide.css";
+
+/** Les résultats de l'appareil, personnels : les moteurs de recherche ne les gardent pas. */
+export const metadata: Metadata = { robots: NE_PAS_INDEXER };
 
 /**
  * « Mes résultats » : le titre, puis le classement calculé sur l'appareil à partir de ses réponses, en grille, thème par
