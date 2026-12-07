@@ -11,6 +11,7 @@ import { lireCorrections, lireThemes, lireVideosVerrouillees } from "@/lib/conte
 import { SCRIPT_DU_MODE } from "@/lib/mode";
 import { lireQuestionsPubliees } from "@/lib/publication";
 import { SCRIPT_DU_NOUVEAU_VENU } from "@/lib/reponses";
+import { DONNEES_STRUCTUREES, EN_PRODUCTION, IMAGE_DE_PARTAGE, NOM_DU_SITE, OPEN_GRAPH, SITE } from "@/lib/site";
 import "./kit.css";
 import "./globals.css";
 
@@ -20,8 +21,13 @@ const texte = Instrument_Sans({ subsets: ["latin"], variable: "--police-texte" }
 export const metadata: Metadata = {
   title: "Décrypte 2027",
   description: "Sujet par sujet, ce que chaque proposition des programmes change, chiffres et sources à l'appui.",
-  // Version alpha : le site se partage par lien, les moteurs de recherche ne le référencent pas.
-  robots: { index: false, follow: false },
+  // Les adresses relatives des métadonnées (canoniques, images) partent toujours de la production. Pas de canonique
+  // ici : chaque page donne la sienne (src/lib/site.ts), une canonique héritée enverrait toutes les pages sur l'accueil.
+  metadataBase: new URL(SITE),
+  openGraph: OPEN_GRAPH,
+  twitter: { card: "summary", title: NOM_DU_SITE, description: OPEN_GRAPH.description, images: [IMAGE_DE_PARTAGE] },
+  // Seule la production se laisse indexer ; une prévisualisation ou un serveur local dit noindex (rien dans robots.txt).
+  ...(EN_PRODUCTION ? {} : { robots: { index: false, follow: false } }),
 };
 
 /** La jauge en haut de chaque page, sur les questions publiées au jour de la requête. */
@@ -35,6 +41,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="fr" className={`${affiche.variable} ${texte.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_DU_MODE + SCRIPT_DU_NOUVEAU_VENU }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(DONNEES_STRUCTUREES).replace(/</g, "\\u003c") }}
+        />
       </head>
       <body>
         <EnTete />

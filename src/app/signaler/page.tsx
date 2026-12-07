@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BandeauRetour } from "@/components/BandeauRetour";
 import { FormulaireDeSignalement } from "@/components/FormulaireDeSignalement";
@@ -6,7 +7,11 @@ import { PuceTheme } from "@/components/PuceTheme";
 import { lireThemes, type Question, type Theme } from "@/lib/contenu";
 import { lireAujourdhui, lireLesCorrections, lireQuestionsPubliees } from "@/lib/publication";
 import { TYPES } from "@/lib/signalement";
+import { NE_PAS_INDEXER } from "@/lib/site";
 import "./signaler.css";
+
+/** Un formulaire, propre à chaque fiche : les moteurs de recherche ne le gardent pas. */
+export const metadata: Metadata = { robots: NE_PAS_INDEXER };
 
 /** « Sur quelle fiche ? », rempli d'après la fiche d'où vient l'électeur. */
 function SurQuelleFiche({ question, theme }: { question: Question; theme: Theme }) {

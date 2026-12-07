@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Fragment, Suspense } from "react";
 import { BandeauRetour } from "@/components/BandeauRetour";
 import { AJour, ListeDeRattrapage, TuileARattraper } from "@/components/ListeDeRattrapage";
@@ -5,7 +6,11 @@ import { PageEnAttente } from "@/components/PageEnAttente";
 import { PartDuTheme } from "@/components/PuceTheme";
 import { lireThemes, type Theme } from "@/lib/contenu";
 import { lireAujourdhui, lireNumeroDeDemain, lireQuestionsPubliees } from "@/lib/publication";
+import { adresseDeLaPage } from "@/lib/site";
 import "./rattrapage.css";
+
+/** L'adresse canonique de la liste des questions. */
+export const metadata: Metadata = adresseDeLaPage("/rattrapage");
 
 /** Le nom court d'un thème dans les sélecteurs du filtre de la maquette : « eco » pour « theme-eco ». */
 const court = (theme: Theme) => theme.classe.replace("theme-", "");

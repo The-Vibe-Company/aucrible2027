@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BandeauRetour } from "@/components/BandeauRetour";
@@ -5,9 +6,10 @@ import { ChoixDuFaceAFace } from "@/components/ChoixDuFaceAFace";
 import { QuestionsMoiContre, ScoreMoiContre, ThemesMoiContre, type QuestionMoiContre } from "@/components/MoiContre";
 import { PageEnAttente } from "@/components/PageEnAttente";
 import { Pioche } from "@/components/Pioche";
-import { lireThemes } from "@/lib/contenu";
+import { lireCandidats, lireThemes } from "@/lib/contenu";
 import { melanger } from "@/lib/melange";
 import { lireAujourdhui, lireLesCandidats, lireQuestionsDuCalcul, lireQuestionsPubliees } from "@/lib/publication";
+import { adresseDeLaPage } from "@/lib/site";
 import "@/app/face-a-face.css";
 import "./moi-vs.css";
 
@@ -92,6 +94,20 @@ async function MoiContre({ id }: { id: string }) {
       </main>
     </>
   );
+}
+
+/**
+ * Les adresses que connaît le contenu (les candidats du contenu), prérendues au build : leurs métadonnées (titre,
+ * canonique, robots) partent ainsi dans le <head>, au lieu d'arriver plus tard dans la page.
+ */
+export function generateStaticParams() {
+  return lireCandidats().map((c) => ({ candidat: c.id }));
+}
+
+/** « Moi contre » : son adresse canonique, et la même dans son Open Graph. */
+export async function generateMetadata({ params }: PageProps<"/moi-contre/[candidat]">): Promise<Metadata> {
+  const { candidat } = await params;
+  return adresseDeLaPage(`/moi-contre/${candidat}`);
 }
 
 export default function PageMoiContre({ params }: PageProps<"/moi-contre/[candidat]">) {

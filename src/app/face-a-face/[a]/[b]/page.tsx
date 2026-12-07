@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -5,9 +6,10 @@ import { BandeauRetour } from "@/components/BandeauRetour";
 import { FiltreDuFaceAFace, QuestionsDuFaceAFace, ResumeDuFaceAFace, type Joueur, type PositionComparee, type QuestionComparee } from "@/components/FaceAFace";
 import { PageEnAttente } from "@/components/PageEnAttente";
 import { Pioche } from "@/components/Pioche";
-import { lireThemes, type Candidat, type Question } from "@/lib/contenu";
+import { lireCandidats, lireThemes, type Candidat, type Question } from "@/lib/contenu";
 import { melanger } from "@/lib/melange";
 import { lireAujourdhui, lireLesCandidats, lireQuestionsPubliees } from "@/lib/publication";
+import { adresseDeLaPage } from "@/lib/site";
 import "@/app/face-a-face.css";
 
 /** L'option d'un candidat sur une question, ou rien si sa position n'est pas connue. */
@@ -100,6 +102,21 @@ async function FaceAFace({ a, b }: { a: string; b: string }) {
       </main>
     </>
   );
+}
+
+/**
+ * Les face-à-face que connaît le contenu (chaque paire de candidats, dans les deux sens), prérendus au build : leurs
+ * métadonnées (titre, canonique, robots) partent ainsi dans le <head>, au lieu d'arriver plus tard dans la page.
+ */
+export function generateStaticParams() {
+  const ids = lireCandidats().map((c) => c.id);
+  return ids.flatMap((a) => ids.filter((b) => b !== a).map((b) => ({ a, b })));
+}
+
+/** Le face-à-face : son adresse canonique, et la même dans son Open Graph. */
+export async function generateMetadata({ params }: PageProps<"/face-a-face/[a]/[b]">): Promise<Metadata> {
+  const { a, b } = await params;
+  return adresseDeLaPage(`/face-a-face/${a}/${b}`);
 }
 
 export default function PageFaceAFace({ params }: PageProps<"/face-a-face/[a]/[b]">) {

@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageEnAttente } from "@/components/PageEnAttente";
 import { lireVideosVerrouillees } from "@/lib/contenu";
 import { lireQuestionsPubliees } from "@/lib/publication";
+import { NE_PAS_INDEXER } from "@/lib/site";
 import "./verrous.css";
+
+/** Les questions encore verrouillées de l'appareil : rien à indexer. */
+export const metadata: Metadata = { robots: NE_PAS_INDEXER };
 
 /** Les questions publiées, celles dont la vidéo est verrouillée marquées. */
 async function Verrous() {

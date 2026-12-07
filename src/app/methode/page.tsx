@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { BandeauRetour } from "@/components/BandeauRetour";
@@ -7,8 +8,12 @@ import { DeDesRegles, RayuresDesThemes } from "@/components/Regles";
 import type { Candidat } from "@/lib/contenu";
 import { melanger } from "@/lib/melange";
 import { lireAujourdhui, lireCandidatsEnLice } from "@/lib/publication";
+import { adresseDeLaPage } from "@/lib/site";
 import "../regles.css";
 import "./methode.css";
+
+/** L'adresse canonique de la méthode. */
+export const metadata: Metadata = adresseDeLaPage("/methode");
 
 /** L'illustration du haut de page : une fiche, ses trois options, et un dé (maquettes/methode.html). */
 function Illustration() {

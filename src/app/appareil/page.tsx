@@ -1,10 +1,15 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BandeauRetour } from "@/components/BandeauRetour";
 import { EnvoyerMesReponses } from "@/components/EnvoyerMesReponses";
 import { PageEnAttente } from "@/components/PageEnAttente";
 import { RecupererMesReponses } from "@/components/RecupererMesReponses";
 import { lireAujourdhui } from "@/lib/publication";
+import { NE_PAS_INDEXER } from "@/lib/site";
 import "./appareil.css";
+
+/** Les réponses de l'appareil et leur transfert : rien à indexer. */
+export const metadata: Metadata = { robots: NE_PAS_INDEXER };
 
 /**
  * « Changer d'appareil » (maquettes/appareil.html) : emporter ses réponses vers un autre appareil, sans compte ni
