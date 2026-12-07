@@ -5,12 +5,18 @@ import { PageEnAttente } from "@/components/PageEnAttente";
 import { lireThemes } from "@/lib/contenu";
 import { lireLaPresentation } from "@/lib/presentation";
 import { lireProchaineParution, lireQuestionsPubliees } from "@/lib/publication";
-import { adresseDeLaPage } from "@/lib/site";
+import { adresseDeLaPage, SITE } from "@/lib/site";
 import "./accueil.css";
 import "./presentation/presentation.css";
 
-/** L'adresse canonique de l'accueil, et la même dans son Open Graph. */
-export const metadata: Metadata = adresseDeLaPage("/");
+/**
+ * L'Open Graph de l'accueil. Sa canonique est posée dans la page : `alternates.canonical` réduit toujours la racine à
+ * « https://decrypte2027.com », sans la barre finale que donnent les données structurées (`url` du WebSite).
+ */
+export const metadata: Metadata = { openGraph: adresseDeLaPage("/").openGraph };
+
+/** La canonique de l'accueil, avec sa barre finale comme dans les données structurées ; React la place dans le <head>. */
+const CANONIQUE_DE_L_ACCUEIL = `${SITE}/`;
 
 async function Contenu() {
   const questions = await lireQuestionsPubliees();
@@ -27,8 +33,11 @@ async function Contenu() {
 
 export default function PageAccueil() {
   return (
-    <Suspense fallback={<PageEnAttente />}>
-      <Contenu />
-    </Suspense>
+    <>
+      <link rel="canonical" href={CANONIQUE_DE_L_ACCUEIL} />
+      <Suspense fallback={<PageEnAttente />}>
+        <Contenu />
+      </Suspense>
+    </>
   );
 }

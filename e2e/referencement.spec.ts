@@ -43,3 +43,11 @@ test("une page publique donne son adresse canonique, son Open Graph et les donn�
   expect(donnees["@graph"].map((d: { "@type": string }) => d["@type"])).toEqual(["WebSite", "Organization"]);
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
 });
+
+test("l'accueil donne une seule canonique, avec la barre finale des données structurées", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('head link[rel="canonical"]')).toHaveCount(1);
+  await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute("href", "https://decrypte2027.com/");
+  const donnees = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent()) ?? "{}");
+  expect(donnees["@graph"][0].url).toBe("https://decrypte2027.com/");
+});
