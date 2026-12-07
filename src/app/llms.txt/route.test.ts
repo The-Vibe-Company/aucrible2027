@@ -33,12 +33,11 @@ test("/llms.txt : l'index des pages publiques, sans rien de personnel ni de non 
   const pagesDuTexte = [...texte.matchAll(/\]\(https:\/\/decrypte2027\.com(\/[a-z-]*)\)/g)].map((m) => m[1]);
   assert.deepEqual(pagesDuTexte.filter((p) => pagesFixes.includes(p)), pagesFixes, "les pages fixes, dans l'ordre du sitemap");
 
-  // Les candidats par nom de famille (le dernier mot du nom), départagés par le nom complet.
-  const nomDeFamille = (nom: string) => nom.trim().split(/\s+/).at(-1) ?? nom;
-  const candidats = [...texte.matchAll(/^- \[([^\]]+)\]\(https:\/\/decrypte2027\.com\/candidat\/[^)]+\)$/gm)].map((m) => m[1]);
+  // Les candidats par identifiant (celui de /candidat/<id>), triés avec localeCompare(…, "fr").
+  const candidats = [...texte.matchAll(/^- \[[^\]]+\]\(https:\/\/decrypte2027\.com\/candidat\/([^)]+)\)$/gm)].map((m) => m[1]);
   assert.ok(candidats.length > 0, "les candidats y sont");
-  const tries = [...candidats].sort((a, b) => nomDeFamille(a).localeCompare(nomDeFamille(b), "fr") || a.localeCompare(b, "fr"));
-  assert.deepEqual(candidats, tries, "les candidats par nom de famille");
+  const tries = [...candidats].sort((a, b) => a.localeCompare(b, "fr"));
+  assert.deepEqual(candidats, tries, "les candidats par identifiant");
 
   assert.ok(!texte.includes("/resultats"), "pas de /resultats");
   assert.ok(!texte.includes("/admin"), "pas de /admin");
