@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -6,9 +7,10 @@ import { CompteARebours } from "@/components/CompteARebours";
 import { PageEnAttente } from "@/components/PageEnAttente";
 import { ProximiteDuCandidat } from "@/components/ProximiteDuCandidat";
 import { PartDuTheme } from "@/components/PuceTheme";
-import { lireThemes, type Candidat, type Position, type Question, type Theme } from "@/lib/contenu";
+import { lireCandidats, lireThemes, type Candidat, type Position, type Question, type Theme } from "@/lib/contenu";
 import { melanger } from "@/lib/melange";
 import { lireAujourdhui, lireCandidatsEnLice, lireLesCandidats, lireQuestionsDuCalcul, lireQuestionsPubliees } from "@/lib/publication";
+import { adresseDeLaPage } from "@/lib/site";
 import "./candidat.css";
 
 /** Le badge d'une position : dite par le candidat (officielle), tirée de son groupe ou de son parti (déduite), ou de sa
@@ -242,6 +244,20 @@ async function FicheCandidat({ id }: { id: string }) {
       </main>
     </>
   );
+}
+
+/**
+ * Les adresses que connaît le contenu (les candidats du contenu), prérendues au build : leurs métadonnées (titre,
+ * canonique, robots) partent ainsi dans le <head>, au lieu d'arriver plus tard dans la page.
+ */
+export function generateStaticParams() {
+  return lireCandidats().map((c) => ({ id: c.id }));
+}
+
+/** La fiche du candidat : son adresse canonique, et la même dans son Open Graph. */
+export async function generateMetadata({ params }: PageProps<"/candidat/[id]">): Promise<Metadata> {
+  const { id } = await params;
+  return adresseDeLaPage(`/candidat/${id}`);
 }
 
 export default function PageCandidat({ params }: PageProps<"/candidat/[id]">) {

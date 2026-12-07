@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Fragment, Suspense } from "react";
 import { BandeauRetour } from "@/components/BandeauRetour";
@@ -5,8 +6,12 @@ import { PageEnAttente } from "@/components/PageEnAttente";
 import { DeDesRegles, RayuresDesThemes } from "@/components/Regles";
 import { lireThemes, type Candidat, type CoteDeLaCorrection, type Correction } from "@/lib/contenu";
 import { lireAujourdhui, lireLesCandidats, lireLesCorrections } from "@/lib/publication";
+import { adresseDeLaPage } from "@/lib/site";
 import "../regles.css";
 import "./journal.css";
+
+/** L'adresse canonique du journal des corrections. */
+export const metadata: Metadata = adresseDeLaPage("/journal");
 
 const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { BandeauRetour } from "@/components/BandeauRetour";
@@ -5,8 +6,12 @@ import { PageEnAttente } from "@/components/PageEnAttente";
 import { Reseaux } from "@/components/Reseaux";
 import { DeDesRegles, RayuresDesThemes } from "@/components/Regles";
 import { lireAujourdhui } from "@/lib/publication";
+import { adresseDeLaPage } from "@/lib/site";
 import "../regles.css";
 import "./a-propos.css";
+
+/** L'adresse canonique de « À propos ». */
+export const metadata: Metadata = adresseDeLaPage("/a-propos");
 
 /** L'illustration du haut de page : une carte de visite à l'initiale de l'auteur (maquettes/a-propos.html). */
 function Illustration() {
