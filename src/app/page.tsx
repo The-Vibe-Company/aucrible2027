@@ -5,18 +5,19 @@ import { PageEnAttente } from "@/components/PageEnAttente";
 import { lireThemes } from "@/lib/contenu";
 import { lireLaPresentation } from "@/lib/presentation";
 import { lireProchaineParution, lireQuestionsPubliees } from "@/lib/publication";
-import { adresseDeLaPage, SITE } from "@/lib/site";
+import { OPEN_GRAPH, SITE } from "@/lib/site";
 import "./accueil.css";
 import "./presentation/presentation.css";
 
 /**
- * L'Open Graph de l'accueil. Sa canonique est posée dans la page : `alternates.canonical` réduit toujours la racine à
- * « https://decrypte2027.com », sans la barre finale que donnent les données structurées (`url` du WebSite).
+ * L'Open Graph de l'accueil, sans son adresse. La canonique et og:url sont posées dans la page : Next réduit toujours
+ * la racine à « https://decrypte2027.com » (dans `alternates.canonical` comme dans `openGraph.url`), sans la barre
+ * finale que donnent les données structurées (`url` du WebSite).
  */
-export const metadata: Metadata = { openGraph: adresseDeLaPage("/").openGraph };
+export const metadata: Metadata = { openGraph: OPEN_GRAPH };
 
-/** La canonique de l'accueil, avec sa barre finale comme dans les données structurées ; React la place dans le <head>. */
-const CANONIQUE_DE_L_ACCUEIL = `${SITE}/`;
+/** L'adresse de l'accueil, avec sa barre finale comme dans les données structurées : canonique et og:url. */
+const ADRESSE_DE_L_ACCUEIL = `${SITE}/`;
 
 async function Contenu() {
   const questions = await lireQuestionsPubliees();
@@ -34,7 +35,9 @@ async function Contenu() {
 export default function PageAccueil() {
   return (
     <>
-      <link rel="canonical" href={CANONIQUE_DE_L_ACCUEIL} />
+      {/* React les place dans le <head>. */}
+      <link rel="canonical" href={ADRESSE_DE_L_ACCUEIL} />
+      <meta property="og:url" content={ADRESSE_DE_L_ACCUEIL} />
       <Suspense fallback={<PageEnAttente />}>
         <Contenu />
       </Suspense>

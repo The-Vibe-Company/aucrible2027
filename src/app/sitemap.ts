@@ -41,7 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const page = (chemin: string) => DATES_DU_DEPOT[`src/app${chemin === "/" ? "" : chemin}/page.tsx`];
 
   const pages: MetadataRoute.Sitemap = [
-    { url: SITE, lastModified: plusRecente([page("/"), toutesLesFiches]) },
+    { url: `${SITE}/`, lastModified: plusRecente([page("/"), toutesLesFiches]) },
     { url: `${SITE}/presentation`, lastModified: plusRecente([page("/presentation"), toutesLesFiches]) },
     { url: `${SITE}/questionnaire`, lastModified: plusRecente([page("/questionnaire"), toutesLesFiches]) },
     { url: `${SITE}/rattrapage`, lastModified: plusRecente([page("/rattrapage"), toutesLesFiches]) },
