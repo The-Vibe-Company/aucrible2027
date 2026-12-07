@@ -28,6 +28,18 @@ test("/llms.txt : l'index des pages publiques, sans rien de personnel ni de non 
 
   assert.ok(texte.includes(`](${SITE}/questions/loi-sru)`), "l'article loi-sru y est");
 
+  // Les pages fixes, dans l'ordre du sitemap ; /rattrapage y est, comme dans le sitemap.
+  const pagesFixes = ["/", "/presentation", "/questionnaire", "/rattrapage", "/methode", "/a-propos"];
+  const pagesDuTexte = [...texte.matchAll(/\]\(https:\/\/decrypte2027\.com(\/[a-z-]*)\)/g)].map((m) => m[1]);
+  assert.deepEqual(pagesDuTexte.filter((p) => pagesFixes.includes(p)), pagesFixes, "les pages fixes, dans l'ordre du sitemap");
+
+  // Les candidats par nom de famille (le dernier mot du nom), départagés par le nom complet.
+  const nomDeFamille = (nom: string) => nom.trim().split(/\s+/).at(-1) ?? nom;
+  const candidats = [...texte.matchAll(/^- \[([^\]]+)\]\(https:\/\/decrypte2027\.com\/candidat\/[^)]+\)$/gm)].map((m) => m[1]);
+  assert.ok(candidats.length > 0, "les candidats y sont");
+  const tries = [...candidats].sort((a, b) => nomDeFamille(a).localeCompare(nomDeFamille(b), "fr") || a.localeCompare(b, "fr"));
+  assert.deepEqual(candidats, tries, "les candidats par nom de famille");
+
   assert.ok(!texte.includes("/resultats"), "pas de /resultats");
   assert.ok(!texte.includes("/admin"), "pas de /admin");
   assert.ok(!texte.includes("—"), "pas de tiret cadratin");

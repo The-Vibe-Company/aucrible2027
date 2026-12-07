@@ -12,6 +12,11 @@ function lien(titre: string, chemin: string): string {
   return `- [${propre}](${SITE}${chemin})`;
 }
 
+/** Le nom de famille d'un candidat : candidats.yaml n'a que le nom complet, on en prend le dernier mot. */
+function nomDeFamille(nom: string): string {
+  return nom.trim().split(/\s+/).at(-1) ?? nom;
+}
+
 /**
  * L'index du site pour les moteurs IA (format llms.txt) : les mêmes pages que le sitemap, lues par les mêmes lecteurs
  * et rendues de la même façon, à la requête. Une fiche datée de demain, ou parue pendant un silence électoral, n'y
@@ -27,6 +32,8 @@ export async function GET(): Promise<Response> {
     lien(NOM_DU_SITE, "/"),
     lien("Décrypte 2027 : tout ça est dans les programmes", "/presentation"),
     lien("Répondre", "/questionnaire"),
+    // La page n'a pas de titre à elle : le libellé du menu et du pied de page.
+    lien("Toutes les questions", "/rattrapage"),
     lien("Méthode de calcul", "/methode"),
     lien("À propos", "/a-propos"),
   ];
@@ -34,8 +41,11 @@ export async function GET(): Promise<Response> {
   if (corrections.length > 0) pages.push(lien("Journal des corrections", "/journal"));
 
   const fiches = [...questions].sort((a, b) => a.numero - b.numero).map((q) => lien(q.question, `/question/${q.numero}`));
-  // Les candidats dans l'ordre alphabétique de leur nom : un ordre neutre, sans rien d'autre que le nom.
-  const lesCandidats = [...candidats].sort((a, b) => a.nom.localeCompare(b.nom, "fr")).map((c) => lien(c.nom, `/candidat/${c.id}`));
+  // Les candidats dans l'ordre alphabétique du nom de famille (le dernier mot du nom), un ordre neutre ; seul le nom
+  // complet est affiché.
+  const lesCandidats = [...candidats]
+    .sort((a, b) => nomDeFamille(a.nom).localeCompare(nomDeFamille(b.nom), "fr") || a.nom.localeCompare(b.nom, "fr"))
+    .map((c) => lien(c.nom, `/candidat/${c.id}`));
 
   const sections: [string, string[]][] = [
     ["Pages", pages],
