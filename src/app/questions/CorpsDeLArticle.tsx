@@ -39,9 +39,16 @@ function celluleCourte(cellule: Element): boolean {
   return texte(cellule).trim().length <= 6;
 }
 
-/** Une espace fine insécable entre un nombre et « % » ou « € », pour que le symbole ne passe pas seul à la ligne. */
+/**
+ * Une espace fine insécable (typographie française) à la place d'une espace ordinaire : entre un nombre et « % » ou
+ * « € », après « et avant », « : », « ; », « ! », « ? ». Le signe ne passe ainsi jamais seul à la ligne.
+ */
 function espacesFines(noeud: ElementContent) {
-  if (noeud.type === "text") noeud.value = noeud.value.replace(/(\d) (?=[%€])/g, "$1\u202F");
+  if (noeud.type === "text")
+    noeud.value = noeud.value
+      .replace(/(\d) (?=[%€])/g, "$1\u202F")
+      .replace(/« /g, "«\u202F")
+      .replace(/ (?=[»:;!?])/g, "\u202F");
   else if (noeud.type === "element") noeud.children.forEach(espacesFines);
 }
 
