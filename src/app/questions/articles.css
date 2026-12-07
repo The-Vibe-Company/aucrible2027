@@ -1,0 +1,124 @@
+/* Décrypte 2027 : les articles (/questions et /questions/<slug>).
+   Chargé après kit.css et regles.css. N'utilise que leurs variables : aucune couleur ni police nouvelle, aucune
+   couleur de thème, de parti ou de candidat. Classes préfixées art-.
+
+   CLASSES
+   Page      : main.leaf.art · nav.art-ariane > ol > li · article.art-corps
+   Corps     : header.art-tete (h1 + chapeau) · section.art-section (h2) · .art-bloc (un H3 et sa suite, tous pareils)
+               .art-table (tableau qui défile sur téléphone, première colonne figée) · a.btn-link.art-cta (le seul bouton)
+   Index     : ol.art-liste > li > a.art-carte (h2 + p)
+*/
+
+.art { max-width: 820px; }
+
+/* ---------- le fil d'Ariane ---------- */
+.art-ariane ol {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0;
+  font: 600 13px/1.4 var(--text); color: var(--muted);
+}
+.art-ariane li { display: inline-flex; align-items: center; min-width: 0; }
+.art-ariane li + li::before { content: "/"; padding: 0 8px; color: var(--muted); }
+.art-ariane a { color: var(--sur-table); text-underline-offset: 3px; display: inline-block; padding: 6px 0; }
+.art-ariane [aria-current] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 62vw; }
+
+/* ---------- le corps ---------- */
+.art-corps { font-size: 17px; line-height: 1.6; }
+.art-corps p, .art-corps ul, .art-corps ol { margin: 14px 0 0; }
+.art-corps ul, .art-corps ol { padding-left: 22px; }
+.art-corps li + li { margin-top: 8px; }
+.art-corps li::marker { color: var(--muted); }
+.art-corps b, .art-corps strong { font-weight: 700; }
+.art-corps a:not([class]) { color: inherit; font-weight: 600; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.art-corps a:not([class]):hover { text-decoration-thickness: 2px; }
+
+.art-tete h1 {
+  margin-top: 16px;
+  font: 800 clamp(32px, 8.4vw, 56px)/1 var(--display);
+  font-variation-settings: "wdth" 85, "opsz" 96;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.art-tete p { margin-top: 18px; font-size: 18px; line-height: 1.55; }
+
+.art-section { margin-top: 40px; padding-top: 22px; border-top: 2px dashed var(--table-3); scroll-margin-top: calc(var(--header-h) + 12px); }
+.art-section h2 {
+  font: 800 clamp(24px, 6.4vw, 34px)/1.05 var(--display);
+  font-variation-settings: "wdth" 85;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Un bloc par H3 (les options, les questions fréquentes) : le même cadre pour tous, aucun mis en avant. */
+.art-bloc {
+  margin-top: 22px;
+  background: var(--table-2);
+  border-radius: var(--r);
+  box-shadow: 0 6px 0 var(--table-3);
+  margin-bottom: 6px;
+  padding: 18px 16px 20px;
+  scroll-margin-top: calc(var(--header-h) + 12px);
+}
+.art-bloc h3 {
+  font: 800 clamp(20px, 5.4vw, 24px)/1.15 var(--display);
+  font-variation-settings: "wdth" 90;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.art-bloc > :nth-child(2) { margin-top: 10px; }
+
+/* ---------- les tableaux : défilement horizontal, première colonne figée, en-tête conservé ---------- */
+.art-table {
+  margin-top: 18px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--r);
+  background: var(--table-2);
+  box-shadow: 0 6px 0 var(--table-3);
+  margin-bottom: 6px;
+}
+.art-table:focus-visible { outline: 3px solid var(--eco-texte); outline-offset: 3px; }
+.art-table table { border-collapse: separate; border-spacing: 0; min-width: 640px; width: 100%; font-size: 14.5px; line-height: 1.45; }
+.art-table th, .art-table td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--table-3); }
+.art-table tbody tr:last-child > * { border-bottom: 0; }
+.art-table thead th {
+  font: 800 12.5px/1.2 var(--display); text-transform: uppercase; letter-spacing: .06em;
+  color: var(--muted); white-space: nowrap;
+}
+.art-table th:first-child, .art-table td:first-child {
+  position: sticky; left: 0; z-index: 1;
+  background: var(--table-2);
+  min-width: 128px; max-width: 42vw;
+  font-weight: 700;
+  box-shadow: 1px 0 0 var(--table-3);
+}
+.art-table td { min-width: 150px; }
+.art-table td:last-child { min-width: 0; white-space: nowrap; }
+
+/* ---------- le seul bouton : la fiche ---------- */
+.art-cta { white-space: normal; text-align: left; line-height: 1.15; margin: 4px 0 5px; vertical-align: middle; }
+.art-cta svg { flex: none; }
+.art-cta:focus-visible { outline: 3px solid var(--eco-texte); outline-offset: 3px; }
+
+/* ---------- l'index ---------- */
+.art-liste { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 18px; }
+.art-carte {
+  display: block; text-decoration: none; color: var(--sur-table);
+  background: var(--table-2); border-radius: var(--r);
+  box-shadow: 0 6px 0 var(--table-3);
+  margin-bottom: 6px;
+  padding: 18px 16px 20px;
+}
+.art-carte h2 { font: 800 clamp(20px, 5.4vw, 26px)/1.15 var(--display); font-variation-settings: "wdth" 90; text-wrap: balance; }
+.art-carte p { margin-top: 8px; font-size: 16px; line-height: 1.5; color: var(--sur-table); }
+.art-carte:hover h2 { text-decoration: underline; text-underline-offset: 4px; }
+.art-carte:focus-visible { outline: 3px solid var(--eco-texte); outline-offset: 3px; }
+
+@media (min-width: 900px) {
+  .art-corps { font-size: 18px; }
+  .art-bloc, .art-carte { padding: 22px 24px 24px; }
+  .art-ariane [aria-current] { max-width: 48ch; }
+}
+
+/* Le titre de l'index : sur plusieurs lignes si besoin, plutôt que la hauteur fixe des notices. */
+.art .leaf-hero h1 { white-space: normal; height: auto; font-size: clamp(40px, 10.4vw, 72px); }
