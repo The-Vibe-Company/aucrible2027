@@ -18,7 +18,9 @@ test("le sitemap liste les pages publiques et les fiches, sans les pages en noin
   expect(reponse.status()).toBe(200);
   const xml = await reponse.text();
   const adresses = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  expect(adresses).toContain("https://decrypte2027.com");
+  // L'accueil, avec la barre finale de sa canonique et de son og:url.
+  expect(adresses).toContain("https://decrypte2027.com/");
+  expect(adresses).not.toContain("https://decrypte2027.com");
   expect(adresses).toContain("https://decrypte2027.com/methode");
   expect(adresses.some((a) => /\/question\/\d+$/.test(a))).toBe(true);
   for (const cachee of ["/resultats", "/carte", "/signaler", "/appareil", "/verrous", "/i", "/video", "/carrousel", "/admin"]) {
@@ -42,4 +44,14 @@ test("une page publique donne son adresse canonique, son Open Graph et les donn�
   const donnees = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
   expect(donnees["@graph"].map((d: { "@type": string }) => d["@type"])).toEqual(["WebSite", "Organization"]);
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+});
+
+test("l'accueil donne une seule canonique et un seul og:url, avec la barre finale des données structurées", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('head link[rel="canonical"]')).toHaveCount(1);
+  await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute("href", "https://decrypte2027.com/");
+  await expect(page.locator('meta[property="og:url"]')).toHaveCount(1);
+  await expect(page.locator('head meta[property="og:url"]')).toHaveAttribute("content", "https://decrypte2027.com/");
+  const donnees = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent()) ?? "{}");
+  expect(donnees["@graph"][0].url).toBe("https://decrypte2027.com/");
 });

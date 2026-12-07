@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { dateDeModification, lireArticles } from "@/lib/articles";
 import { lireCorrections } from "@/lib/contenu";
 import { lireLesCandidats, lireQuestionsPubliees } from "@/lib/publication";
 import { SITE } from "@/lib/site";
@@ -40,7 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const page = (chemin: string) => DATES_DU_DEPOT[`src/app${chemin === "/" ? "" : chemin}/page.tsx`];
 
   const pages: MetadataRoute.Sitemap = [
-    { url: SITE, lastModified: plusRecente([page("/"), toutesLesFiches]) },
+    { url: `${SITE}/`, lastModified: plusRecente([page("/"), toutesLesFiches]) },
     { url: `${SITE}/presentation`, lastModified: plusRecente([page("/presentation"), toutesLesFiches]) },
     { url: `${SITE}/questionnaire`, lastModified: plusRecente([page("/questionnaire"), toutesLesFiches]) },
     { url: `${SITE}/rattrapage`, lastModified: plusRecente([page("/rattrapage"), toutesLesFiches]) },
@@ -58,5 +59,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const dateDesCandidats = plusRecente([DATES_DU_DEPOT["content/candidats.yaml"], page("/candidat/[id]"), toutesLesFiches]);
   const pagesDesCandidats = candidats.map((c) => ({ url: `${SITE}/candidat/${c.id}`, lastModified: dateDesCandidats }));
 
-  return [...pages, ...fiches, ...pagesDesCandidats];
+  // Les articles (content/articles) et leur index, à la fin : lastModified est la date de l'article, jamais celle du build.
+  const articles = lireArticles();
+  const pagesDesArticles: MetadataRoute.Sitemap =
+    articles.length === 0
+      ? []
+      : [
+          { url: `${SITE}/questions`, lastModified: plusRecente(articles.map(dateDeModification)), changeFrequency: "monthly" },
+          ...articles.map((a) => ({ url: `${SITE}/questions/${a.slug}`, lastModified: dateDeModification(a), changeFrequency: "monthly" as const })),
+        ];
+
+  return [...pages, ...fiches, ...pagesDesCandidats, ...pagesDesArticles];
 }
