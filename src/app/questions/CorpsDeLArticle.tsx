@@ -29,6 +29,42 @@ const element = (tagName: string, properties: Element["properties"], children: E
   children,
 });
 
+const enfants = (noeud: Element, tagName: string) =>
+  noeud.children.filter((enfant): enfant is Element => enfant.type === "element" && enfant.tagName === tagName);
+
+/** Une cellule courte : un lien seul (« Voir la source ») ou quelques caractères (une année). */
+function celluleCourte(cellule: Element): boolean {
+  const contenu = cellule.children.filter((enfant) => !(enfant.type === "text" && !enfant.value.trim()));
+  if (contenu.length === 1 && contenu[0].type === "element" && contenu[0].tagName === "a") return true;
+  return texte(cellule).trim().length <= 6;
+}
+
+/** Une espace fine insécable entre un nombre et « % » ou « € », pour que le symbole ne passe pas seul à la ligne. */
+function espacesFines(noeud: ElementContent) {
+  if (noeud.type === "text") noeud.value = noeud.value.replace(/(\d) (?=[%€])/g, "$1\u202F");
+  else if (noeud.type === "element") noeud.children.forEach(espacesFines);
+}
+
+/**
+ * Les cellules d'un tableau, sans en changer le texte : une colonne dont toutes les cellules sont courtes est marquée
+ * art-court (étroite, sur une ligne), les autres reviennent à la ligne.
+ */
+function preparerTableau(tableau: Element) {
+  const lignes = [...enfants(tableau, "thead"), ...enfants(tableau, "tbody")].flatMap((partie) => enfants(partie, "tr"));
+  const corps = enfants(tableau, "tbody").flatMap((partie) => enfants(partie, "tr"));
+  const cellules = (ligne: Element) => ligne.children.filter((c): c is Element => c.type === "element" && (c.tagName === "td" || c.tagName === "th"));
+  const colonnes = Math.max(0, ...lignes.map((ligne) => cellules(ligne).length));
+  for (let i = 1; i < colonnes; i++) {
+    const colonne = corps.map((ligne) => cellules(ligne)[i]).filter(Boolean);
+    if (!colonne.length || !colonne.every(celluleCourte)) continue;
+    for (const ligne of lignes) {
+      const cellule = cellules(ligne)[i];
+      if (cellule) cellule.properties = { ...cellule.properties, className: ["art-court"] };
+    }
+  }
+  tableau.children.forEach(espacesFines);
+}
+
 /**
  * La mise en page du corps, sans en changer le texte ni les niveaux de titre : le titre et le chapeau dans un en-tête,
  * chaque partie (H2) dans une section, chaque bloc (H3) dans un même cadre, quel qu'il soit, et chaque tableau dans un
@@ -60,6 +96,7 @@ function rehypeMiseEnPage() {
         section.children.push(bloc);
       } else if (section && noeud.type === "element" && noeud.tagName === "table") {
         const titre = texte(section.children[0]);
+        preparerTableau(noeud);
         (bloc ?? section).children.push(element("div", { className: ["art-table"], role: "region", ariaLabel: `Tableau : ${titre}`, tabIndex: 0 }, [noeud]));
       } else if (section) {
         (bloc ?? section).children.push(noeud);
