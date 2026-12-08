@@ -1,6 +1,6 @@
 # LISTE OFFICIELLE DE TEST : lue seulement par le serveur des tests de bout en bout, quand un test choisit « officielle »
 # (cookie aucrible-liste-officielle-de-test). Inventée pour ce test : elle ne dit rien de la vraie liste du Conseil
-# constitutionnel. Elle garde les candidats de content/candidats.yaml sauf le dernier (arthaud), un choix
+# constitutionnel. Elle garde les candidats de la liste des tests (e2e/fiches/candidats-du-lancement.yaml) sauf le dernier (arthaud), un choix
 # mécanique, et y ajoute Jean Lassalle, l'exemple d'entrée de SPEC.md, avec ce que sa fiche doit montrer.
 date: 2027-03-16
 candidats:

@@ -132,14 +132,17 @@ function lireYaml<T>(fichier: string): T {
 }
 
 /**
- * Les candidats de content/candidats.yaml. Pour les tests de bout en bout seulement, des ajouts de test
+ * Les candidats de content/candidats.yaml. Pour les tests de bout en bout seulement, la liste figée du lancement
+ * (e2e/fiches/candidats-du-lancement.yaml) la remplace, pour que la vraie liste change sans casser les tests ; des ajouts de test
  * (e2e/fiches/candidats/<nom>.yaml) les complètent candidat par candidat, par exemple d'un retrait ; un ajout qui
  * « remplace » un candidat prend sa place et garde son parti, et un ajout d'un autre identifiant entre dans la liste,
  * comme un candidat qui se déclare.
  */
 export function lireCandidats(ajoutsDeTest?: string): Candidat[] {
-  const candidats = lireYaml<Candidat[]>(path.join(RACINE, "candidats.yaml"));
   const test = process.env.AUCRIBLE_FICHES_DE_TEST;
+  const candidats = lireYaml<Candidat[]>(
+    test ? path.join(/* turbopackIgnore: true */ process.cwd(), test, "candidats-du-lancement.yaml") : path.join(RACINE, "candidats.yaml"),
+  );
   if (!test || !ajoutsDeTest || !/^[a-z-]+$/.test(ajoutsDeTest)) return candidats;
   const ajouts = lireYaml<Partial<Candidat>[]>(path.join(/* turbopackIgnore: true */ process.cwd(), test, "candidats", `${ajoutsDeTest}.yaml`));
   const entrants = ajouts.filter((a) => !a.remplace && !candidats.some((c) => c.id === a.id)) as Candidat[];

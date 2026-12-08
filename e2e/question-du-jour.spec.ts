@@ -389,7 +389,7 @@ test("chaque option de la question n° 24 dit, sous son titre et sans la toucher
 
 /** Les noms des candidats, leurs noms de famille et leurs partis, lus dans le contenu, plus les partis en toutes lettres et les sigles courants. */
 const NOMS_ET_PARTIS: string[] = [
-  ...(parse(readFileSync("content/candidats.yaml", "utf8")) as { nom: string; parti: string }[]).flatMap((c) => [
+  ...(parse(readFileSync("e2e/fiches/candidats-du-lancement.yaml", "utf8")) as { nom: string; parti: string }[]).flatMap((c) => [
     c.nom,
     c.nom.split(" ").slice(1).join(" "),
     c.parti,
@@ -3247,13 +3247,14 @@ test.describe("la page Méthode explique la règle d'entrée des candidats", () 
     ]);
   });
 
-  test("la liste « au 23/10/2026 · 13 candidats » nomme les 13 avec leur parti, dans un ordre mélangé, avec le même pion pour tous", async ({ page }) => {
+  test("le 23/10/2026, la liste « au 23/10/2026 · 13 candidats » nomme les 13 avec leur parti, dans un ordre mélangé, avec le même pion pour tous", async ({ page }) => {
     await page.goto("/methode");
+    // La date est celle du jour : celui que les tests fixent.
     await expect(regle5(page).getByText("La liste au 23/10/2026 · 13 candidats")).toBeVisible();
     const liste = regle5(page).locator(".roster li");
     await expect(liste).toHaveCount(13);
     const lus = await liste.evaluateAll((lignes) => lignes.map((l) => [l.querySelector("b")!.textContent, l.querySelector("small")!.textContent]));
-    const contenu = (parse(readFileSync("content/candidats.yaml", "utf8")) as { nom: string; parti: string }[]).map((c) => [c.nom, c.parti]);
+    const contenu = (parse(readFileSync("e2e/fiches/candidats-du-lancement.yaml", "utf8")) as { nom: string; parti: string }[]).map((c) => [c.nom, c.parti]);
     expect([...lus].sort()).toEqual([...contenu].sort());
     for (const [nom, parti] of [["Fabien Roussel", "PCF"], ["Édouard Philippe", "Horizons"], ["Raphaël Glucksmann", "Place publique / PS"]]) expect(lus).toContainEqual([nom, parti]);
     // Ni l'ordre du contenu, ni l'ordre alphabétique.
@@ -4922,7 +4923,7 @@ test.describe("l'auteur génère la story « Et toi ? » à deux choix", () => {
     await page.goto("/carrousel");
     await expect(story(page).locator(".sticker-opts > span")).toHaveCount(2);
     const texte = await story(page).innerText();
-    const candidats: { nom: string }[] = parse(readFileSync("content/candidats.yaml", "utf8"));
+    const candidats: { nom: string }[] = parse(readFileSync("e2e/fiches/candidats-du-lancement.yaml", "utf8"));
     for (const { nom } of candidats) {
       expect(texte).not.toContain(nom);
       expect(texte).not.toContain(nom.split(" ").at(-1)!);
@@ -5265,7 +5266,7 @@ test.describe("« Changer » remplace un des deux candidats", () => {
   test("sous Retailleau, « changer » ouvre « Choisir un autre candidat » avec les 11 autres, dans un ordre mélangé", async ({ page }) => {
     await faceAFace(page);
     const noms = await (await panneau(page, "Bruno Retailleau")).getByRole("link").allInnerTexts();
-    const contenu = (parse(readFileSync("content/candidats.yaml", "utf8")) as { nom: string }[]).map((c) => c.nom);
+    const contenu = (parse(readFileSync("e2e/fiches/candidats-du-lancement.yaml", "utf8")) as { nom: string }[]).map((c) => c.nom);
     const proposes = noms.map((n) => n.replace(/^\S+\s+/, "").trim());
     expect([...proposes].sort()).toEqual(contenu.filter((n) => n !== "Raphaël Glucksmann" && n !== "Bruno Retailleau").sort());
     expect(proposes).not.toEqual([...proposes].sort((a, b) => a.localeCompare(b, "fr")));
@@ -5661,7 +5662,7 @@ test.describe("L'électeur change de candidat dans « Moi contre »", () => {
     const liens = await choixSousPhilippe(page);
     await expect(liens).toHaveCount(12);
     const proposes = (await liens.allInnerTexts()).map((n) => n.replace(/^\S+\s+/, "").trim());
-    const contenu = (parse(readFileSync("content/candidats.yaml", "utf8")) as { nom: string }[]).map((c) => c.nom);
+    const contenu = (parse(readFileSync("e2e/fiches/candidats-du-lancement.yaml", "utf8")) as { nom: string }[]).map((c) => c.nom);
     expect([...proposes].sort()).toEqual(contenu.filter((n) => n !== "Édouard Philippe").sort());
     expect(proposes).not.toEqual([...proposes].sort((a, b) => a.localeCompare(b, "fr")));
     expect(proposes).not.toEqual(contenu.filter((n) => proposes.includes(n)));
@@ -5815,7 +5816,7 @@ test.describe("La fiche mène au face-à-face", () => {
   test("« Face-à-face » propose les 12 autres candidats, sans duo par défaut : chacun mène au face-à-face de Marine Tondelier et de lui", async ({ page }) => {
     const liens = await adversaires(page);
     await expect(liens).toHaveCount(12);
-    const contenu = parse(readFileSync("content/candidats.yaml", "utf8")) as { id: string; nom: string }[];
+    const contenu = parse(readFileSync("e2e/fiches/candidats-du-lancement.yaml", "utf8")) as { id: string; nom: string }[];
     const adresses = await liens.evaluateAll((l) => l.map((a) => a.getAttribute("href")));
     expect([...adresses].sort()).toEqual(contenu.filter((c) => c.id !== "tondelier").map((c) => `/face-a-face/tondelier/${c.id}`).sort());
     const noms = (await liens.allInnerTexts()).map((n) => n.replace(/^\S+\s+/, "").trim());
@@ -5845,7 +5846,7 @@ test.describe("« Moi contre » mène au face-à-face", () => {
   test("le bouton propose les 12 autres candidats, sans duo par défaut : chacun mène au face-à-face d'Édouard Philippe et de lui", async ({ page }) => {
     const liens = await adversairesDePhilippe(page);
     await expect(liens).toHaveCount(12);
-    const contenu = parse(readFileSync("content/candidats.yaml", "utf8")) as { id: string }[];
+    const contenu = parse(readFileSync("e2e/fiches/candidats-du-lancement.yaml", "utf8")) as { id: string }[];
     const adresses = await liens.evaluateAll((l) => l.map((a) => a.getAttribute("href")));
     expect([...adresses].sort()).toEqual(contenu.filter((c) => c.id !== "philippe").map((c) => `/face-a-face/philippe/${c.id}`).sort());
   });
@@ -5947,7 +5948,7 @@ test.describe("À la liste officielle, seuls les candidats officiels restent", (
     await expect(page.getByRole("region", { name: "Ton classement" })).toBeVisible();
     return (await lignesDuClassement(page)).map(([, nom]) => nom!);
   }
-  const contenu = () => (parse(readFileSync("content/candidats.yaml", "utf8")) as { nom: string }[]).map((c) => c.nom);
+  const contenu = () => (parse(readFileSync("e2e/fiches/candidats-du-lancement.yaml", "utf8")) as { nom: string }[]).map((c) => c.nom);
 
   test("à la publication de la liste officielle (~16 mars 2027), « Mes résultats » classe exactement les candidats de cette liste : un candidat absent de la liste n'y figure plus", async ({ page }) => {
     const classes = await listeOfficielle(page, "2027-03-17T09:00:00+01:00");
@@ -5964,7 +5965,7 @@ test.describe("À la liste officielle, seuls les candidats officiels restent", (
 
   test("la fiche du candidat écarté par la liste s'ouvre encore, sans proximité ni mention de retrait", async ({ page }) => {
     await listeOfficielle(page, "2027-03-17T09:00:00+01:00");
-    const ecarte = (parse(readFileSync("content/candidats.yaml", "utf8")) as { id: string; nom: string }[]).at(-1)!;
+    const ecarte = (parse(readFileSync("e2e/fiches/candidats-du-lancement.yaml", "utf8")) as { id: string; nom: string }[]).at(-1)!;
     await page.goto(`/candidat/${ecarte.id}`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(ecarte.nom);
     await expect(page.getByRole("region", { name: "Ses positions" })).toBeVisible();

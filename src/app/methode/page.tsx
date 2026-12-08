@@ -445,9 +445,9 @@ function RegleDEntree({ candidats, jour }: { candidats: Candidat[]; jour: string
         </ul>
 
         <div className="demo">
-          {/* La liste du lancement (SPEC.md) ; sa date suivra le recalcul du 1er du mois quand il existera. */}
+          {/* Les candidats en lice ce jour (SPEC.md, « Candidats ») : la liste et sa date suivent les recalculs et les retraits. */}
           <p className="demo-k">
-            <i></i>La liste au 23/10/2026 · {nombre}
+            <i></i>La liste au {jour.split("-").reverse().join("/")} · {nombre}
           </p>
           <ul className="roster">
             {melanges.map((c) => (
