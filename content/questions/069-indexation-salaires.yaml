@@ -1,6 +1,6 @@
 # BROUILLON À VÉRIFIER : rédigé par IA le 11/11/2026 à partir de sources publiques.
 # Chaque chiffre et chaque position doit être vérifié par l'auteur avant toute mise en ligne.
-# Étude des enjeux : docs/etudes/073-indexation-salaires.md (tout ce qui suit y est sourcé).
+# Étude des enjeux : docs/etudes/069-indexation-salaires.md (tout ce qui suit y est sourcé).
 # La fiche porte sur le mécanisme qui protège les salaires des hausses de prix, pas sur le niveau du SMIC (question 002).
 # Décision de l'auteur (11/11/2026) : l'indexation plafonnée à deux fois le salaire médian est retirée, personne ne la
 # défendant aujourd'hui ; les options sont A (tout indexer), B (obliger les branches, sans indexer), C (règles actuelles).
@@ -10,7 +10,7 @@
 # « s'écrasent » sur le SMIC.
 # Question reformulée après relecture (11/11/2026) : « comme le SMIC » reprenait l'argument de l'option A ; l'étude
 # (§ 4) garde l'ancienne formulation.
-numero: 73
+numero: 69
 date: 2026-08-17
 theme: travail-retraites
 question: "Faut-il indexer tous les salaires du privé sur les prix ?"

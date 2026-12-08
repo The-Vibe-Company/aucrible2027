@@ -1,4 +1,5 @@
 import { melanger, tirerGraine } from "@/lib/melange";
+import { nouveauNumero } from "@/lib/renumerotation";
 
 /**
  * L'ordre des questions de cet appareil (SPEC.md, « Boucle principale ») : tiré au hasard la première fois, puis
@@ -12,9 +13,12 @@ const CLE = "aucrible:ordre";
  */
 export function lireOrdre(numeros: number[]): string {
   try {
-    const garde: number[] = JSON.parse(localStorage.getItem(CLE) ?? "[]");
+    const lu: number[] = JSON.parse(localStorage.getItem(CLE) ?? "[]");
+    // Une fiche renumérotée (lib/renumerotation.ts) garde sa place, sous son nouveau numéro.
+    const garde = [...new Set(lu.map(nouveauNumero))];
+    const renumerote = garde.length !== lu.length || garde.some((n, i) => n !== lu[i]);
     const nouveaux = numeros.filter((n) => !garde.includes(n));
-    if (nouveaux.length > 0) localStorage.setItem(CLE, JSON.stringify([...garde, ...melanger(nouveaux, tirerGraine())]));
+    if (nouveaux.length > 0 || renumerote) localStorage.setItem(CLE, JSON.stringify([...garde, ...melanger(nouveaux, tirerGraine())]));
     return localStorage.getItem(CLE) ?? JSON.stringify(numeros);
   } catch {
     return JSON.stringify(numeros);

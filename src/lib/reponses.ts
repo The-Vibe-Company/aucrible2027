@@ -1,4 +1,5 @@
 import { estLAppareilDeLAuteur } from "@/lib/appareil-de-l-auteur";
+import { nouveauNumero, RENUMEROTEES } from "@/lib/renumerotation";
 
 /** Une réponse validée, gardée sur l'appareil ; seule une copie anonyme en part (`partagerLaReponse`). */
 export type Reponse = {
@@ -98,9 +99,23 @@ export function abonnerAuxReponses(relire: () => void) {
   };
 }
 
-/** Les réponses, brutes (une chaîne stable entre deux lectures). */
+/**
+ * Les réponses, brutes (une chaîne stable entre deux lectures). Une réponse gardée sous l'ancien numéro d'une fiche
+ * renumérotée (lib/renumerotation.ts) passe sous le nouveau, une fois pour toutes.
+ */
 export function lireReponses(): string | null {
-  return localStorage.getItem(CLE);
+  const brut = localStorage.getItem(CLE);
+  if (!brut || !Object.keys(RENUMEROTEES).some((ancien) => brut.includes(`"${ancien}":`))) return brut;
+  const reponses: Record<number, Reponse> = JSON.parse(brut);
+  for (const ancien of Object.keys(RENUMEROTEES).map(Number)) {
+    if (!(ancien in reponses)) continue;
+    const nouveau = nouveauNumero(ancien);
+    if (!(nouveau in reponses)) reponses[nouveau] = reponses[ancien];
+    delete reponses[ancien];
+  }
+  const renumerotees = JSON.stringify(reponses);
+  localStorage.setItem(CLE, renumerotees);
+  return renumerotees;
 }
 
 export function lesReponses(brut: string | null): Record<number, Reponse> {
