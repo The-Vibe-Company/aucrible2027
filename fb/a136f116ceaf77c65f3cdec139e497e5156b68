@@ -1,0 +1,41 @@
+e2e/candidats.spec.ts
+  s_7bf58b4a0bcba8::t_366a453f73b859 1-42
+SPEC.md
+  s_7bf58b4a0bcba8::t_44a8f1a7beb2c3 141-147
+content/candidats.yaml
+  s_7bf58b4a0bcba8::t_1cd84b309daef0 1-2,7,53,69,75-79
+e2e/fiches/candidats-du-lancement.yaml
+  s_7bf58b4a0bcba8::t_1a808858290517 1-75
+e2e/fiches/candidats/lassalle.yaml
+  s_7bf58b4a0bcba8::t_ce17478293c957 2
+e2e/fiches/candidats/remplacement.yaml
+  s_7bf58b4a0bcba8::t_6a7fde74518d63 2
+e2e/fiches/candidats/retrait.yaml
+  s_7bf58b4a0bcba8::t_502ae6a7db54b2 2
+e2e/fiches/listes/officielle.yaml
+  s_7bf58b4a0bcba8::t_0a436a5c5dd5f6 3
+e2e/presentation.spec.ts
+  s_7bf58b4a0bcba8::t_c2f4e573e77444 5-6
+e2e/question-du-jour.spec.ts
+  s_7bf58b4a0bcba8::t_7ff7cd60695d97 392,3250,3252,3257,4926,5269,5665,5819,5849,5951,5968
+src/app/methode/page.tsx
+  s_7bf58b4a0bcba8::t_c3f5b44d591c25 448,450
+src/lib/contenu.ts
+  s_7bf58b4a0bcba8::t_1970b9e8aee4f7 135-136,143-145
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fba136f116ceaf77c65f3cdec139e497e5156b68",
+  "prompts": {},
+  "sessions": {
+    "s_7bf58b4a0bcba8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "59e4ad53-6bff-4116-bc37-8cd33dcdf777",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Zewed <dewez.antoine2@gmail.com>"
+    }
+  }
+}
