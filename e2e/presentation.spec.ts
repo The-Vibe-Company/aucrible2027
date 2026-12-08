@@ -2,8 +2,8 @@ import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { parse } from "yaml";
 
-/** Les noms des candidats, tels que content/candidats.yaml les écrit. */
-const NOMS: string[] = parse(readFileSync("content/candidats.yaml", "utf8")).map((c: { nom: string }) => c.nom);
+/** Les noms des candidats, tels que la liste des tests (e2e/fiches/candidats-du-lancement.yaml) les écrit. */
+const NOMS: string[] = parse(readFileSync("e2e/fiches/candidats-du-lancement.yaml", "utf8")).map((c: { nom: string }) => c.nom);
 
 test("la landing n'a pas de menu : le logo en haut, et le bouton mène au questionnaire", async ({ page }) => {
   await page.goto("/presentation");

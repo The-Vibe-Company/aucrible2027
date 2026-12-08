@@ -1,8 +1,10 @@
-# Les candidats retenus au lancement (règle d'entrée : SPEC.md, « Candidats »), avec leur parti tel que l'écrit SPEC.md.
+# Les candidats retenus (règle d'entrée et mises à jour : SPEC.md, « Candidats »), avec leur parti tel que l'écrit SPEC.md.
+# Un candidat retiré reste ici avec son retrait : sa fiche reste consultable, il sort du classement le jour venu.
 # Les initiales marquent leur pion, le même pour tous : elles distinguent ceux qui se ressemblent (FRo, FRu).
 # La photo (public/candidats/<id>.jpg, une vignette de Wikimedia Commons) recouvre les initiales, en noir et blanc pour tous ;
 # son auteur, sa licence et sa page sur Commons sont crédités sur la page Méthode.
 # Le statut de la candidature n'est écrit que quand SPEC.md le donne (Tondelier) : sans statut, la fiche n'en dit rien.
+# Mise à jour du 08/12/2026 : Ruffin s'est retiré le 21/11 sans soutenir personne ; Villepin entre (candidature du 20/11).
 - id: le-pen
   nom: Marine Le Pen
   parti: RN
@@ -48,7 +50,7 @@
   parti: Les Écologistes
   initiales: MT
   photo: { auteur: "Selbymay", licence: "CC BY 4.0", page: "https://commons.wikimedia.org/wiki/File:Huma2023MarineTondelier_(cropped).jpg" }
-  statut: { etat: Candidature déclarée, suite: vote des adhérents prévu du 10 au 13 décembre 2026 }
+  statut: { etat: Candidature déclarée, suite: "accord de coalition avec LFI ; les adhérents votent du 10 au 13 décembre 2026 entre sa candidature et le ralliement à Jean-Luc Mélenchon" }
 - id: roussel
   nom: Fabien Roussel
   parti: PCF
@@ -64,8 +66,14 @@
   parti: Debout !
   initiales: FRu
   photo: { auteur: "Thinkerview", licence: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Ruffin_(cropped).jpg" }
+  retrait: { date: "2026-11-21", accord: masculin }
 - id: arthaud
   nom: Nathalie Arthaud
   parti: LO
   initiales: NA
   photo: { auteur: "Kokluts", licence: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Nathalie_Arthaud_(LO)_19-05-2024.jpg" }
+- id: villepin
+  nom: Dominique de Villepin
+  parti: La France humaniste
+  initiales: DV
+  photo: { auteur: "Georges Seguin (Okki)", licence: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg" }
