@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { NextConfig } from "next";
 import { parse } from "yaml";
+import { RENUMEROTEES } from "./src/lib/renumerotation";
 
 // PostHog passe par le site (/ingest) plutôt que par son propre domaine, que les bloqueurs coupent (src/lib/mesure.ts).
 const POSTHOG = process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://eu.i.posthog.com";
@@ -53,6 +54,13 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // PostHog envoie vers des adresses à barre finale, que Next redirigerait sinon.
   skipTrailingSlashRedirect: true,
+  // L'ancienne adresse d'une fiche renumérotée mène à la nouvelle, avant le proxy qui la dirait introuvable.
+  async redirects() {
+    return Object.entries(RENUMEROTEES).flatMap(([ancien, nouveau]) => [
+      { source: `/question/${ancien}`, destination: `/question/${nouveau}`, permanent: true },
+      { source: `/question/${ancien}/revelation`, destination: `/question/${nouveau}/revelation`, permanent: true },
+    ]);
+  },
   async rewrites() {
     return [
       { source: "/ingest/static/:chemin*", destination: `${POSTHOG_FICHIERS}/static/:chemin*` },
