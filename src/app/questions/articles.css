@@ -121,10 +121,11 @@
   margin-bottom: 6px;
   padding: 18px 16px 20px;
 }
-.art-carte h2 { font: 800 clamp(20px, 5.4vw, 26px)/1.15 var(--display); font-variation-settings: "wdth" 90; text-wrap: balance; }
+.art-carte h2, .art-carte h3 { font: 800 clamp(20px, 5.4vw, 26px)/1.15 var(--display); font-variation-settings: "wdth" 90; text-wrap: balance; }
 .art-carte p { margin-top: 8px; font-size: 16px; line-height: 1.5; color: var(--sur-table); }
-.art-carte:hover h2 { text-decoration: underline; text-underline-offset: 4px; }
+.art-carte:hover h2, .art-carte:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
 .art-carte:focus-visible { outline: 3px solid var(--eco-texte); outline-offset: 3px; }
+.art-autres { margin-top: 40px; }
 
 @media (min-width: 900px) {
   .art-corps { font-size: 18px; }
