@@ -10,8 +10,9 @@ import { NOM_DU_SITE } from "@/lib/site";
  * tel quel, le numéro de sa fiche et le nom du site, aux couleurs de kit.css (--table, --table-2, --table-3, --chalk,
  * --muted, --eco) et avec le logo du site. Une image par article, toutes prérendues au build.
  *
- * La police : celle par défaut de next/og (Geist Regular, livrée avec next). Les polices du site (Bricolage Grotesque, Instrument Sans) ne sont dans le
- * dépôt qu'en woff2 variable (next/font, @fontsource-variable), qu'ImageResponse (satori) ne sait pas lire.
+ * La police : celle par défaut de next/og (Geist Regular, livrée avec next). Les polices du site (Bricolage Grotesque,
+ * Instrument Sans) ne sont dans le dépôt qu'en woff2 variable (next/font, @fontsource-variable), qu'ImageResponse
+ * (satori) ne sait pas lire.
  */
 
 export const alt = `La question de l'article, sur ${NOM_DU_SITE}`;
