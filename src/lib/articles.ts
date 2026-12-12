@@ -4,6 +4,8 @@ import { createProcessor } from "@mdx-js/mdx";
 import type { Heading, Nodes, Root, RootContent } from "mdast";
 import remarkGfm from "remark-gfm";
 import { parse } from "yaml";
+import { choisirAutresArticles } from "./autres-articles";
+import { lireQuestions } from "./contenu";
 
 /**
  * Les articles de content/articles (un fichier .mdx par article, servi à /questions/<slug>) : leur frontmatter, validé
@@ -177,3 +179,9 @@ export function trouverArticle(slug: string): Article | undefined {
 
 /** La date de dernière modification d'un article : dateModified, sinon datePublished ; jamais la date du build. */
 export const dateDeModification = (article: Article) => article.dateModified ?? article.datePublished;
+
+/** Jusqu'à n autres articles à proposer en bas d'un article : même thème de fiche d'abord, puis l'ordre des fiches. */
+export function autresArticles(article: Article, n = 3): Article[] {
+  const themes = new Map(lireQuestions().map((q) => [q.numero, q.theme]));
+  return choisirAutresArticles(article, lireArticles(), themes, n);
+}
