@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { dateDeModification, lireArticles, trouverArticle, type Article } from "@/lib/articles";
+import { autresArticles, dateDeModification, lireArticles, trouverArticle, type Article } from "@/lib/articles";
 import { IMAGE_DE_PARTAGE, NOM_DU_SITE, SITE } from "@/lib/site";
 import { CorpsDeLArticle } from "../CorpsDeLArticle";
 import { RetourAuxQuestions } from "../RetourAuxQuestions";
@@ -49,9 +49,10 @@ export async function generateMetadata({ params }: PageProps<"/questions/[slug]"
       description: article.description,
       publishedTime: article.datePublished,
       ...(article.dateModified ? { modifiedTime: article.dateModified } : {}),
-      images: [IMAGE_DE_PARTAGE],
     },
-    twitter: { card: "summary", title: article.seoTitle, description: article.description, images: [IMAGE_DE_PARTAGE] },
+    // Sans « images » ici : celles d'Open Graph et de Twitter viennent de opengraph-image.tsx (1200 × 630), la question
+    // de l'article, qu'une image déclarée par la page remplacerait.
+    twitter: { card: "summary_large_image", title: article.seoTitle, description: article.description },
   };
 }
 
@@ -105,6 +106,7 @@ function donneesStructurees(article: Article) {
 export default async function PageArticle({ params }: PageProps<"/questions/[slug]">) {
   const article = trouverArticle((await params).slug);
   if (!article) notFound();
+  const autres = autresArticles(article);
   return (
     <>
       <RetourAuxQuestions vers="/questions" libelle={QUESTIONS} />
@@ -123,6 +125,24 @@ export default async function PageArticle({ params }: PageProps<"/questions/[slu
         <article className="art-corps">
           <CorpsDeLArticle article={article} />
         </article>
+        {autres.length > 0 && (
+          <section className="art-autres" aria-labelledby="h-autres">
+            <h2 id="h-autres">D&apos;autres questions en détail</h2>
+            <ol className="art-liste">
+              {autres.map((a) => (
+                <li key={a.slug}>
+                  <Link className="art-carte" href={`/questions/${a.slug}`}>
+                    <h3>{a.title}</h3>
+                    <p>{a.description}</p>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+            <p>
+              <Link href="/questions">Toutes les questions en détail</Link>
+            </p>
+          </section>
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(donneesStructurees(article)).replace(/</g, "\\u003c") }}

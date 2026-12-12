@@ -4,6 +4,8 @@ import { createProcessor } from "@mdx-js/mdx";
 import type { Heading, Nodes, Root, RootContent } from "mdast";
 import remarkGfm from "remark-gfm";
 import { parse } from "yaml";
+import { choisirAutresArticles } from "./autres-articles";
+import { lireQuestions } from "./contenu";
 import { SITE } from "./site.ts";
 
 export const TITRE_DE_L_INDEX = "Les questions en détail";
@@ -222,4 +224,10 @@ export function donneesStructureesDeLIndex(articles: Article[]) {
       },
     ],
   };
+}
+
+/** Jusqu'à n autres articles à proposer en bas d'un article : même thème de fiche d'abord, puis l'ordre des fiches. */
+export function autresArticles(article: Article, n = 3): Article[] {
+  const themes = new Map(lireQuestions().map((q) => [q.numero, q.theme]));
+  return choisirAutresArticles(article, lireArticles(), themes, n);
 }
