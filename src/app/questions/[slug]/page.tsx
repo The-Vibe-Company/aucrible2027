@@ -49,9 +49,10 @@ export async function generateMetadata({ params }: PageProps<"/questions/[slug]"
       description: article.description,
       publishedTime: article.datePublished,
       ...(article.dateModified ? { modifiedTime: article.dateModified } : {}),
-      images: [IMAGE_DE_PARTAGE],
     },
-    twitter: { card: "summary", title: article.seoTitle, description: article.description, images: [IMAGE_DE_PARTAGE] },
+    // Sans « images » ici : celles d'Open Graph et de Twitter viennent de opengraph-image.tsx (1200 × 630), la question
+    // de l'article, qu'une image déclarée par la page remplacerait.
+    twitter: { card: "summary_large_image", title: article.seoTitle, description: article.description },
   };
 }
 
