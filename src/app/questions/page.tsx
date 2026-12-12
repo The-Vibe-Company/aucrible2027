@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { lireArticles } from "@/lib/articles";
+import {
+  DESCRIPTION_DE_L_INDEX as DESCRIPTION,
+  donneesStructureesDeLIndex,
+  lireArticles,
+  TITRE_DE_L_INDEX as TITRE,
+} from "@/lib/articles";
 import { adresseDeLaPage } from "@/lib/site";
 import { RetourAuxQuestions } from "./RetourAuxQuestions";
 import "../regles.css";
 import "./articles.css";
-
-const TITRE = "Les questions en détail";
-const DESCRIPTION =
-  "Une question de Décrypte 2027 par article\u00a0: les chiffres officiels, les options en débat et le meilleur argument de chaque camp, avec leurs sources.";
 
 /** L'index des articles : son titre, sa description, son adresse canonique ; indexable, comme les articles. */
 export const metadata: Metadata = {
@@ -39,6 +40,12 @@ export default function PageQuestions() {
             </li>
           ))}
         </ol>
+        {articles.length > 0 && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(donneesStructureesDeLIndex(articles)).replace(/</g, "\\u003c") }}
+          />
+        )}
       </main>
     </>
   );

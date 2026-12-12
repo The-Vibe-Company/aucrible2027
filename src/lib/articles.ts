@@ -6,6 +6,11 @@ import remarkGfm from "remark-gfm";
 import { parse } from "yaml";
 import { choisirAutresArticles } from "./autres-articles";
 import { lireQuestions } from "./contenu";
+import { SITE } from "./site.ts";
+
+export const TITRE_DE_L_INDEX = "Les questions en détail";
+export const DESCRIPTION_DE_L_INDEX =
+  "Une question de Décrypte 2027 par article\u00a0: les chiffres officiels, les options en débat et le meilleur argument de chaque camp, avec leurs sources.";
 
 /**
  * Les articles de content/articles (un fichier .mdx par article, servi à /questions/<slug>) : leur frontmatter, validé
@@ -179,6 +184,47 @@ export function trouverArticle(slug: string): Article | undefined {
 
 /** La date de dernière modification d'un article : dateModified, sinon datePublished ; jamais la date du build. */
 export const dateDeModification = (article: Article) => article.dateModified ?? article.datePublished;
+
+/** Les données structurées de l'index, dans l'ordre des articles affichés. */
+export function donneesStructureesDeLIndex(articles: Article[]) {
+  const url = `${SITE}/questions`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${url}#page`,
+        url,
+        name: TITRE_DE_L_INDEX,
+        description: DESCRIPTION_DE_L_INDEX,
+        inLanguage: "fr-FR",
+        isPartOf: { "@id": `${SITE}/#site` },
+        breadcrumb: { "@id": `${url}#ariane` },
+        mainEntity: { "@id": `${url}#liste` },
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${url}#liste`,
+        itemListOrder: "https://schema.org/ItemListOrderAscending",
+        numberOfItems: articles.length,
+        itemListElement: articles.map((article, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          url: `${url}/${article.slug}`,
+          name: article.title,
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#ariane`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE}/` },
+          { "@type": "ListItem", position: 2, name: TITRE_DE_L_INDEX, item: url },
+        ],
+      },
+    ],
+  };
+}
 
 /** Jusqu'à n autres articles à proposer en bas d'un article : même thème de fiche d'abord, puis l'ordre des fiches. */
 export function autresArticles(article: Article, n = 3): Article[] {
