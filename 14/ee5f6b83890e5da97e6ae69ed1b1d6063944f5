@@ -1,0 +1,21 @@
+SPEC.md
+  s_4f5f32828a02f5::t_46d8554f77a39d 146
+content/candidats.yaml
+  s_4f5f32828a02f5::t_d94ac18e299729 53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "14ee5f6b83890e5da97e6ae69ed1b1d6063944f5",
+  "prompts": {},
+  "sessions": {
+    "s_4f5f32828a02f5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8c72164b-e953-4021-9190-94ee09b5cbc1",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Zewed <dewez.antoine2@gmail.com>"
+    }
+  }
+}
