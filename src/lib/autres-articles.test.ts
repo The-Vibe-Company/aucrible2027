@@ -32,6 +32,8 @@ function liensEntrants(liste: Article[], themesDesFiches: ReadonlyMap<number, st
   const compte = new Map(liste.map((a) => [a.slug, 0]));
   for (const courant of liste) {
     const choisis = choisirAutresArticles(courant, liste, themesDesFiches);
+    assert.equal(choisis.length, 3, courant.slug);
+    assert.equal(new Set(slugs(choisis)).size, 3, courant.slug);
     assert.ok(!slugs(choisis).includes(courant.slug), `${courant.slug} se cite lui-même`);
     for (const a of choisis) compte.set(a.slug, compte.get(a.slug)! + 1);
   }
@@ -65,13 +67,11 @@ test("l'ordre des fiches en cercle, à partir de l'article qui suit", () => {
   assert.deepEqual(slugs(choisirAutresArticles(parSlug("b"), articles, themes)), ["c", "d", "f"]);
 });
 
-test("le même thème d'abord, dans l'ordre en cercle, puis les autres", () => {
-  // « a » (6, sante) : les autres sante après lui (11, 39), puis la fiche qui le suit (8).
-  assert.deepEqual(slugs(choisirAutresArticles(parSlug("a"), articles, themes)), ["c", "e", "b"]);
-  // « c » (11, sante) : 39, puis 6 en reprenant au début, puis la fiche qui le suit (18).
-  assert.deepEqual(slugs(choisirAutresArticles(parSlug("c"), articles, themes)), ["e", "a", "d"]);
-  // « e » (39, sante), la dernière fiche : 6 et 11 en reprenant au début, puis 8.
-  assert.deepEqual(slugs(choisirAutresArticles(parSlug("e"), articles, themes)), ["a", "c", "b"]);
+test("un échange équilibré favorise le même thème, affiché en premier", () => {
+  const themesPartages = new Map([[6, "sante"], [36, "sante"]]);
+  // « a » obtient « f » en échangeant « b » avec « c ».
+  assert.deepEqual(slugs(choisirAutresArticles(parSlug("a"), articles, themesPartages)), ["f", "c", "d"]);
+  assert.deepEqual(slugs(choisirAutresArticles(parSlug("c"), articles, themesPartages)), ["d", "e", "b"]);
 });
 
 test("le même résultat à chaque appel, sans toucher à la liste reçue", () => {
@@ -88,12 +88,36 @@ test("aucun quand l'article est seul", () => {
   assert.deepEqual(choisirAutresArticles(articles[0], [articles[0]], themes), []);
 });
 
-test("dès 4 articles de thèmes différents, chacun est proposé au moins 3 fois", () => {
-  // Comme les articles publiés : un thème chacun. Le cercle donne alors exactement 3 liens entrants à chacun.
-  for (let taille = 4; taille <= 10; taille++) {
-    const liste = Array.from({ length: taille }, (_, i) => article(`art-${taille - i}`, (taille - i) * 3));
-    const themesDistincts = new Map(liste.map((a) => [a.ficheNumero, `theme-${a.ficheNumero}`]));
-    for (const [slug, entrants] of liensEntrants(liste, themesDistincts)) assert.ok(entrants >= 3, `${taille} articles : ${slug} reçoit ${entrants} liens`);
+test("plusieurs articles du même thème : trois liens entrants pour chacun", () => {
+  const liste = Array.from({ length: 8 }, (_, i) => article(`art-${i}`, i));
+  const groupes = ["sante", "logement", "education", "sante", "logement", "education", "sante", "logement"];
+  const repartition = new Map(liste.map((a, i) => [a.ficheNumero, groupes[i]]));
+  assert.deepEqual([...liensEntrants(liste, repartition).values()], Array(8).fill(3));
+});
+
+test("de 4 à 30 articles : toujours trois liens entrants, quelle que soit la répartition des thèmes testée", () => {
+  let graine = 2027;
+  const prochain = () => {
+    graine = (Math.imul(graine, 1664525) + 1013904223) >>> 0;
+    return graine >>> 16;
+  };
+  for (let taille = 4; taille <= 30; taille++) {
+    // Deux articles par fiche et une entrée inversée éprouvent aussi le tri par slug.
+    const liste = Array.from({ length: taille }, (_, i) => article(`art-${i}`, Math.floor(i / 2))).reverse();
+    const fiches = [...new Set(liste.map((a) => a.ficheNumero))];
+    const repartitions = [
+      new Map<number, string>(),
+      new Map(fiches.map((numero) => [numero, `theme-${numero}`])),
+      new Map(fiches.map((numero) => [numero, "theme-commun"])),
+      ...Array.from({ length: 20 }, (_, i) =>
+        new Map(fiches.map((numero) => [numero, `theme-${prochain() % (2 + i % 7)}`])),
+      ),
+    ];
+    for (const [i, repartition] of repartitions.entries()) {
+      for (const [slug, entrants] of liensEntrants(liste, repartition)) {
+        assert.equal(entrants, 3, `${taille} articles, répartition ${i} : ${slug}`);
+      }
+    }
   }
 });
 
