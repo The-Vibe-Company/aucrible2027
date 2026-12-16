@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { autresArticles, dateDeModification, lireArticles, trouverArticle, type Article } from "@/lib/articles";
-import { IMAGE_DE_PARTAGE, NOM_DU_SITE, SITE } from "@/lib/site";
+import { imageDeLArticle } from "@/lib/image-article";
+import { NOM_DU_SITE, SITE } from "@/lib/site";
 import { CorpsDeLArticle } from "../CorpsDeLArticle";
 import { RetourAuxQuestions } from "../RetourAuxQuestions";
 import "../../regles.css";
@@ -75,7 +76,7 @@ function donneesStructurees(article: Article) {
         dateModified: dateDeModification(article),
         inLanguage: "fr-FR",
         mainEntityOfPage: url,
-        image: `${SITE}${IMAGE_DE_PARTAGE.url}`,
+        image: imageDeLArticle(article.slug),
         author: organisation,
         publisher: organisation,
         citation: article.sources.map((s) => s.url),
