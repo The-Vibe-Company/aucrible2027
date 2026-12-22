@@ -143,6 +143,7 @@ Lassalle entre automatiquement s'il se déclare.
 - Ruffin (Debout!) s'est retiré le 21/11/2026, sans soutenir personne : sa fiche reste consultable, il sort du classement.
 - Villepin (La France humaniste), candidat depuis le 20/11/2026, entre : moyenne d'environ 2 % sur les sondages du mois (1,97 % au 1er décembre, 2,1 % au 8 décembre), décision de l'auteur du 08/12/2026. Ses positions restent « inconnues » tant qu'elles ne sont pas codées.
 - Tondelier (Les Écologistes) : accord de coalition avec LFI ; les adhérents votent du 10 au 13 décembre entre sa candidature et le ralliement à Mélenchon.
+- 14/12/2026 : Tondelier (Les Écologistes) s'est retirée le 13/12/2026 et soutient Mélenchon : les adhérents ont approuvé l'accord de coalition avec LFI à 67 % (participation 75 %, vote du 10 au 13 décembre). Sa fiche reste consultable, elle sort du classement.
 - Riner (candidat depuis le 9/11/2026, environ 2,8 % au 1er décembre) n'entre pas : décision de l'auteur du 08/12/2026, à revoir au recalcul du 1er janvier.
 
 Photos des candidats : portraits officiels sous licence libre uniquement.
