@@ -8,6 +8,7 @@ import { PageEnAttente } from "@/components/PageEnAttente";
 import { ProximiteDuCandidat } from "@/components/ProximiteDuCandidat";
 import { PartDuTheme } from "@/components/PuceTheme";
 import { lireCandidats, lireThemes, type Candidat, type Position, type Question, type Theme } from "@/lib/contenu";
+import { donneesStructureesDuCandidat } from "@/lib/donnees-candidat";
 import { melanger } from "@/lib/melange";
 import { lireAujourdhui, lireCandidatsEnLice, lireLesCandidats, lireQuestionsDuCalcul, lireQuestionsPubliees } from "@/lib/publication";
 import { adresseDeLaPage } from "@/lib/site";
@@ -241,6 +242,10 @@ async function FicheCandidat({ id }: { id: string }) {
             </div>
           </div>
         </div>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(donneesStructureesDuCandidat(candidat)).replace(/</g, "\\u003c") }}
+        />
       </main>
     </>
   );
