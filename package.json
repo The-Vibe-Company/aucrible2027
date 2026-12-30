@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test:e2e": "playwright test",
     "video": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/video.mts",
     "musiques": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/musiques.mts"
