@@ -14,7 +14,7 @@ video: { url: "https://kfhyualtffrsrkll.public.blob.vercel-storage.com/videos/04
 contexte:
   - "Depuis une loi de 2017, policiers et gendarmes peuvent tirer dans cinq cas, toujours en cas d'absolue nécessité, dont celui d'une voiture qui refuse de s'arrêter et dont les occupants risquent de mettre des vies en danger en fuyant."
   - "Le 7 juillet 2026, l'Assemblée nationale a voté par 313 voix contre 199 une présomption : quand ils tirent, ils seraient réputés avoir respecté ces règles, sauf preuve contraire."
-  - "Ses auteurs parlent de « présomption de légitime défense » et ses opposants de « permis de tuer » ; le Sénat ne l'a pas encore examinée."
+  - "Ses auteurs parlent de « présomption de légitime défense » et ses opposants de « permis de tuer » ; le Sénat a adopté le texte sans modification le 20 novembre 2026 ; le Conseil constitutionnel l'a déclaré conforme à la Constitution le 17 décembre 2026, sous deux réserves d'interprétation (décision n° 2026-916 DC) ; la loi n° 2026-1237 a été promulguée le 23 décembre 2026 et publiée au Journal officiel du 24 décembre 2026 (Sénat ; Assemblée nationale)."
 chiffres:
   # § 2b, [11] [12] : refus « aggravés », qui exposent d'autres personnes à un risque de mort ou de blessure grave.
   - valeur: "4 905"
@@ -29,7 +29,7 @@ chiffres:
   # § 1.2, [7].
   - valeur: "313"
     unite: députés
-    legende: "ont voté la présomption en 2026, contre 199 ; le Sénat doit encore l'examiner"
+    legende: "ont voté la présomption en 2026, contre 199 ; le Sénat a adopté le texte sans modification le 20 novembre 2026 (Sénat, 2026)"
     source: { organisme: Assemblée nationale, document: scrutin n° 7987, annee: 2026 }
 options:
   - id: A
@@ -82,7 +82,7 @@ options:
     axes: { societe: 1 }
     detail:
       chiffrage:
-        texte: "Votée par l'Assemblée nationale le 7 juillet 2026, par 313 voix contre 199, elle doit encore être examinée par le Sénat."
+        texte: "Votée par l'Assemblée nationale le 7 juillet 2026, par 313 voix contre 199, elle a été adoptée sans modification par le Sénat le 20 novembre 2026 (Sénat). Le Conseil constitutionnel a déclaré la loi conforme à la Constitution le 17 décembre 2026 (décision n° 2026-916 DC), sous deux réserves d'interprétation : la présomption ne bénéficie qu'à l'agent qui a fait usage, dans l'exercice de ses fonctions, d'une arme mise à sa disposition en raison de celles-ci ; pour la renverser, il suffit à la personne intéressée de présenter des éléments de fait laissant supposer que l'agent n'a pas agi dans l'un des cas autorisés ou n'a pas respecté l'absolue nécessité ou la stricte proportionnalité. La loi n° 2026-1237 a été promulguée le 23 décembre 2026 et publiée au Journal officiel du 24 décembre 2026 (Sénat ; Assemblée nationale)."
         source: { organisme: "Assemblée nationale", annee: 2026 }
       defenseurs:
         - texte: "Un agent qui a tiré dans les règles ne doit pas être traité ensuite en suspect, placé en garde à vue ou suspendu."

@@ -46,6 +46,10 @@
 | 7 juillet 2026 | Transmis au Sénat (texte n° 866, 2025-2026). Au 21 juillet 2026, aucun examen au Sénat n'est inscrit ; aucune date n'a été trouvée au 28 octobre 2026 **[à vérifier]** | [9] |
 | 22 juillet 2026 | La commission des lois classe la pétition n° i-6334 contre le texte (plus de 730 000 signatures), par 35 voix contre 21, jugeant un débat « redondant » | [21] |
 | 9 octobre 2026 | Le Conseil national des barreaux adopte une résolution contre le texte | [19] |
+| 20 novembre 2026 | Le Sénat adopte définitivement le texte **sans modification** | [46] |
+| 17 décembre 2026 | Le Conseil constitutionnel déclare la loi conforme à la Constitution, sous **deux réserves d'interprétation** (décision n° 2026-916 DC, voir § 2e) | [47] |
+| 23 décembre 2026 | Promulgation de la **loi n° 2026-1237** | [46][48] |
+| 24 décembre 2026 | Publication de la loi n° 2026-1237 au Journal officiel | [48] |
 
 **Ce que dit le texte adopté** (texte adopté n° 328, article unique) [8] : il réécrit l'article L. 435-1. Le « périple meurtrier » passe en II ; un III dispose : « Lorsqu'ils font usage de leurs armes, les agents de la police nationale et les militaires de la gendarmerie nationale sont présumés avoir agi dans l'un des cas autorisés par le présent article conformément aux conditions d'absolue nécessité et de stricte proportionnalité. Cette présomption peut, à tout moment, être renversée par tout élément de preuve contraire. » Le nombre de cas où l'on peut tirer ne change pas (cinq) [8][4].
 
@@ -177,7 +181,7 @@
 
 - La Cour européenne exige que la force mortelle soit « absolument nécessaire » et qu'une enquête effective suive (McCann 1995 ; Nachova 2005 ; Guerdner c. France 2014 ; Toubache c. France 2018) [4][30][31]. Selon le rapport Boucard, la Cour de cassation (1er avril 2014) et la Cour européenne (Guerdner) ont jugé les règles françaises d'usage des armes compatibles avec ces exigences [4] ; dans Toubache, la France a été condamnée pour l'usage qui en avait été fait [30].
 - Les Démocrates et Horizons ont soulevé en janvier 2026 la question de la conformité de la version initiale au droit européen [4]. Pour le gouvernement, la version adoptée reprend explicitement les conditions d'absolue nécessité et de stricte proportionnalité [8][10].
-- Un avocat (William Laurent, barreau de Mulhouse) soutient qu'aucune démocratie comparable n'attache une présomption de justification à la qualité de celui qui tire (opinion) [31] ; un cabinet d'avocats parisien évoque une rupture d'égalité devant la loi pénale **[titre lu, article non ouvert]** [45]. Le Conseil constitutionnel ne s'est pas prononcé : le texte n'est pas définitivement adopté.
+- Un avocat (William Laurent, barreau de Mulhouse) soutient qu'aucune démocratie comparable n'attache une présomption de justification à la qualité de celui qui tire (opinion) [31] ; un cabinet d'avocats parisien évoque une rupture d'égalité devant la loi pénale **[titre lu, article non ouvert]** [45]. Le Sénat a adopté définitivement le texte sans modification le 20 novembre 2026 [46]. Par sa décision n° 2026-916 DC du 17 décembre 2026, le Conseil constitutionnel a déclaré la loi conforme à la Constitution, sous deux réserves d'interprétation : la présomption ne bénéficie qu'à l'agent qui a fait usage, dans l'exercice de ses fonctions, d'une arme mise à sa disposition en raison de celles-ci ; pour la renverser, il suffit à la personne intéressée de présenter des éléments de fait laissant supposer que l'agent n'a pas agi dans l'un des cas autorisés ou n'a pas respecté l'absolue nécessité ou la stricte proportionnalité [47]. La loi n° 2026-1237 a été promulguée le 23 décembre 2026 [46][48] et publiée au Journal officiel du 24 décembre 2026 [48].
 
 ### f. Les autres leviers : formation, matériel, sanctions
 
@@ -333,6 +337,9 @@ Sources consultées le 28 octobre 2026.
 43. Le Petit Journal, « L'Assemblée approuve la présomption d'usage légitime des armes pour la police », juillet 2026 **[source secondaire : extrait de recherche]** — https://lepetitjournal.com/expat-politique/actualites/lassemblee-approuve-presomption-usage-legitime-armes-police-448410
 44. Reporterre, « "Un permis de tuer" : le gouvernement veut encore faciliter les tirs des policiers », 2026 **[source secondaire : extrait de recherche]** — https://reporterre.net/Un-permis-de-tuer-le-gouvernement-veut-encore-faciliter-les-tirs-des-policiers
 45. Cabinet Kohen Avocats, analyse du texte du 7 juillet 2026 sous l'angle de l'égalité devant la loi pénale (titre lu, article non ouvert) — https://kohenavocats.com/presomption-legitime-defense-forces-ordre-7-juillet-2026-rupture-egalite-loi-penale-analyse-juridique/
+46. Sénat, « La loi en clair », proposition de loi visant à reconnaître une présomption de légitime défense pour les forces de l'ordre dans l'exercice de leurs fonctions (adoption du 20 novembre 2026, promulgation du 23 décembre 2026) — https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/proposition-de-loi-visant-a-reconnaitre-une-presomption-de-legitime-defense-pour-les-forces-de-lordre-dans-lexercice-de-leurs-fonctions.html
+47. Conseil constitutionnel, communiqué de presse de la décision n° 2026-916 DC du 17 décembre 2026 — https://www.conseil-constitutionnel.fr/actualites/communique/decision-n-2026-916-dc-du-17-decembre-2026-communique-de-presse
+48. Assemblée nationale, lois promulguées (XVIIe législature), loi n° 2026-1237 du 23 décembre 2026 publiée au Journal officiel du 24 décembre 2026 — https://www2.assemblee-nationale.fr/documents/liste?type=index-promulgations
 
 ---
 
