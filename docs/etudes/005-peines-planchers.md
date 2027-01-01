@@ -67,7 +67,7 @@
 - **Experts** : pas de comparaison chiffrée trouvée.
 
 ## 3. Ce qui fait consensus, ce qui est débattu
-- **Consensus** : les peines planchers ont existé de 2007 à 2014 ; il n'y en a plus aujourd'hui ; les prisons sont occupées à 142,1 % ; la récidive légale double déjà les peines encourues ; une peine minimale pour les mineurs non récidivistes a déjà été censurée.
+- **Consensus** : les peines planchers ont existé de 2007 à 2014 ; il n'y en a plus aujourd'hui ; au 1er décembre 2026, 91 606 détenus pour 63 481 places opérationnelles, soit une densité carcérale de 144,3 % [17] ; la récidive légale double déjà les peines encourues ; une peine minimale pour les mineurs non récidivistes a déjà été censurée.
 - **Débattu** : leur effet sur la récidive (conférence de consensus de 2013 contre étude du ministère de 2012) ; l'effet réel sur la sévérité ; l'atteinte à l'individualisation des peines ; leur coût en places de prison ; le champ des infractions concernées.
 
 ## 4. Les positions des candidats
@@ -173,6 +173,7 @@
 14. Ministère de la Justice, F. Leturcq, « Peines planchers : application et impact de la loi du 10 août 2007 », *Infostat Justice* n° 118, octobre 2012 (casier judiciaire national ; taux de peines minimales, peines avant et après la loi, années de prison) : https://www.justice.gouv.fr/sites/default/files/migrations/portail/art_pix/stat_infostat_118_20121017.pdf
 15. Aurélie Ouss et Arnaud Philippe, « Les peines planchers sont-elles un outil efficace pour éviter la récidive ? », *Notes IPP* n° 105, Institut des politiques publiques, mars 2024 (effet sur les peines, la récidive et le nombre de détenus) : https://www.ipp.eu/wp-content/uploads/2024/03/Note_IPP_105_peines_planchers.pdf
 16. Code pénal, article 311-3 (vol simple), Légifrance : https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006418131
+17. Ministère de la Justice, « La mesure de l'incarcération », indicateurs au 01/12/2026 (publiés le 31/12/2026) : https://www.justice.gouv.fr/sites/default/files/2026-12/mesure_mensuelle_2612.pdf
 
 ## Annexe — d'où vient chaque chiffre du reportage
 
