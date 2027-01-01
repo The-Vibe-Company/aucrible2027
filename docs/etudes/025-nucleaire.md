@@ -24,7 +24,7 @@
 
 ## 1. Où on en est (28 octobre 2026)
 
-**En bref.** La France compte 57 réacteurs, qui ont produit 68,1 % de son électricité en 2025. Depuis 2023, la loi ne fixe plus ni plafond ni objectif de baisse de la part du nucléaire. La programmation de l'énergie de février 2026 prévoit de faire durer les réacteurs 50 ou 60 ans et de construire six EPR2, le premier vers 2038 ; leur devis atteint 72,8 milliards d'euros de 2020. EDF doit prendre sa décision finale d'investissement fin 2026, alors que la Commission européenne enquête sur l'aide de l'État. Le stockage profond des déchets les plus radioactifs (Cigéo) a reçu en août 2026 un avis favorable de la commission d'enquête ; son décret d'autorisation n'est pas encore signé.
+**En bref.** La France compte 57 réacteurs, qui ont produit 68,1 % de son électricité en 2025. Depuis 2023, la loi ne fixe plus ni plafond ni objectif de baisse de la part du nucléaire. La programmation de l'énergie de février 2026 prévoit de faire durer les réacteurs 50 ou 60 ans et de construire six EPR2, le premier vers 2038 ; leur devis atteint 72,8 milliards d'euros de 2020. Le conseil d'administration d'EDF a autorisé le 10 décembre 2026 la décision finale d'investissement pour les six premiers EPR2, sous condition de l'autorisation par la Commission européenne des mesures de soutien [47]. Le 8 décembre 2026, EDF indiquait que les autorités françaises avaient reçu de la Commission un « confort de principe », à formaliser début 2027 [46]. Le stockage profond des déchets les plus radioactifs (Cigéo) a reçu en août 2026 un avis favorable de la commission d'enquête ; son décret d'autorisation n'est pas encore signé.
 
 ### 1.1 Le parc et sa production
 
@@ -61,7 +61,7 @@
 - **Qui paie.** Un prêt de l'État à taux réduit couvrant « au moins la moitié des coûts de construction » (conseil de politique nucléaire de mars 2025) [6], porté à **60 % du montant total** et financé par le fonds d'épargne de la Caisse des dépôts (conseil du 12 mars 2026) [7] ; un contrat pour différence « à un prix maximal de 100 €2024/MWh » [6] [10], pendant 40 ans selon l'AFP [8]. Le contrat ne joue qu'à partir de la mise en service du premier réacteur [10].
 - **À quel coût par MWh.** Le gouvernement estimait en 2022 le coût de production des EPR2 à environ 60 €2020/MWh pour un coût du capital de 4 % ; le chiffrage de fin 2023 le porte à **79,9 €2020/MWh** (92,9 €2023/MWh) pour le même coût du capital [2]. La Cour juge que la rentabilité du programme « reste, à ce stade, inconnue » [2].
 - **Les étapes restantes.** Le conseil de politique nucléaire du 12 mars 2026 a pris acte de l'audit de la DINN et confirmé « l'objectif d'assurer la décision finale d'investissement » d'EDF « avant la fin de l'année 2026 » [7]. L'ASNR a achevé début 2026 l'expertise de la demande d'autorisation des deux réacteurs de Penly ; elle juge la conception de l'EPR2 « plus avancée que ne l'était celle du réacteur EPR de Flamanville au même stade » [14]. La Commission européenne a ouvert le 31 mars 2026 une enquête approfondie sur l'aide de l'État : elle juge le projet utile à la sécurité d'approvisionnement mais veut une aide « strictement limitée à ce qui est nécessaire » et craint de renforcer « la position dominante d'EDF » [8]. Au 28/10/2026, aucune décision de la Commission ni décision finale d'EDF n'a été trouvée **[à vérifier]**.
-- **Les huit suivants.** Six sites sont candidats (Nogent-sur-Seine, Golfech, Tricastin, Le Blayais, Creys-Malville, Chinon) ; « l'État doit en retenir au plus quatre », une paire par site ; l'étude d'EDF doit être « remise à la fin de l'année » [9].
+- **Les huit suivants.** En septembre 2026, six sites étaient candidats (Nogent-sur-Seine, Golfech, Tricastin, Le Blayais, Creys-Malville, Chinon) [9]. Lors du conseil de politique nucléaire du 8 décembre 2026, le président de la République a demandé à EDF de lancer la phase 2 du programme EPR2, en vue de construire huit réacteurs supplémentaires sur quatre sites (Chinon, Nogent-sur-Seine, Creys-Mépieu et Le Blayais) ; l'objectif est de préparer une décision finale d'investissement en 2030 [46]. Le 10 décembre 2026, EDF a annoncé le lancement des premières études relatives à cette phase [47].
 
 ### 1.4 Flamanville 3
 
@@ -88,7 +88,7 @@
 - **22 juin 2023** : loi d'accélération du nucléaire ; fin de l'objectif de 50 % et du plafond [2] [28].
 - **21 décembre 2024** : raccordement de Flamanville 3 [2].
 - **2025** : naissance de l'ASNR ; décision du 1er juillet sur les réacteurs de 1 300 MWe au-delà de 40 ans [12] ; devis EPR2 de 72,8 Md€ (18 décembre) [4].
-- **2026** : PPE 3 (12 février) [11] ; conseil de politique nucléaire (12 mars) [7] ; enquête européenne (31 mars) [8] ; avis favorable de la commission d'enquête sur Cigéo (août) [20] ; décisions attendues fin 2026 sur les six EPR2 et sur les huit suivants [7] [9], et nouvelle étude de RTE sur le système électrique de 2050 [18].
+- **2026** : PPE 3 (12 février) [11] ; conseil de politique nucléaire (12 mars) [7] ; enquête européenne (31 mars) [8] ; avis favorable de la commission d'enquête sur Cigéo (août) [20] ; point d'étape de l'actualisation des Futurs énergétiques 2050 de RTE (2 décembre) [48] ; conseil de politique nucléaire demandant le lancement de la phase 2 pour huit EPR2 supplémentaires (8 décembre) [46] ; autorisation par le conseil d'administration d'EDF de la décision finale d'investissement pour les six premiers EPR2, sous condition de l'autorisation européenne (10 décembre) [47].
 
 ---
 
@@ -184,7 +184,7 @@
 | Écart entre un scénario sans nouveaux réacteurs (M23) et un avec (N2) | « de l'ordre de **10 milliards d'euros par an** » | 2021 | RTE, cité par la Cour | [2] |
 
 - **Ce que dit RTE (Futurs énergétiques 2050, 2021-2022).** Six scénarios : trois sans nouveau nucléaire, menant à une électricité 100 % renouvelable et à une sortie du nucléaire entre 2050 et 2060 (M0 : 100 % renouvelable dès 2050), et trois avec de nouveaux réacteurs (N1, N2, N03, jusqu'à 50 GW de nucléaire et 14 EPR2 en 2050) [2]. Enseignements cités par la Cour : « Construire de nouveaux réacteurs nucléaires est pertinent du point de vue économique, a fortiori quand cela permet de conserver un parc d'une quarantaine de GW en 2050 » ; « Les énergies renouvelables électriques sont devenues des solutions compétitives » ; les scénarios à très hautes parts de renouvelables, comme ceux qui prolongent les réacteurs au-delà de 60 ans, « impliquent des paris technologiques lourds » [2]. Les scénarios 100 % renouvelables sont « d'autant plus onéreux » que la sortie est rapide ; M0 et M1 sont « significativement plus onéreux » [2]. Se passer de nouveaux réacteurs suppose des rythmes de développement des renouvelables « plus rapides que ceux des pays européens les plus dynamiques » [16] ; RTE parlait d'un « chemin possible mais sûrement pas facile du point de vue des rythmes » [17] **[source secondaire pour la citation]**. Pour la Cour, RTE juge que le système de 2050 « peut être atteint à un coût maîtrisable » quel que soit le scénario [2].
-- **Ce que l'étude ne tranche pas encore.** RTE actualise cette étude, avec un scénario M0 de sortie du nucléaire et un scénario N4 qui arrête le développement de l'éolien et du solaire ; la publication est prévue « à la fin de l'année 2026 » [18]. RTE y défend une comparaison « en coûts complets » du système, et non des seuls coûts par MWh de chaque technologie, qui « ne permettent pas de représenter de manière pertinente les coûts réels » [18]. Les chiffres de 2021 ne tiennent pas compte de la hausse du devis des EPR2.
+- **Ce que l'étude ne tranche pas encore.** En avril 2026, RTE présentait l'actualisation de cette étude, avec un scénario M0 de sortie du nucléaire et un scénario N4 qui arrête le développement de l'éolien et du solaire [18]. RTE y défend une comparaison « en coûts complets » du système, et non des seuls coûts par MWh de chaque technologie, qui « ne permettent pas de représenter de manière pertinente les coûts réels » [18]. Les chiffres de 2021 ne tiennent pas compte de la hausse du devis des EPR2. RTE a publié un point d'étape de cette actualisation le 2 décembre 2026 ; selon sa page du 4 décembre 2026, le second volet, qui présentera notamment l'analyse économique, sera publié début 2027 [48].
 
 **Ceux qui veulent en sortir ou réduire sa part** disent :
 - Les renouvelables sont devenus compétitifs [2] et le coût du nouveau nucléaire monte (79,9 €2020/MWh contre 60 prévus en 2022) [2] ; La France insoumise et les Écologistes s'appuient sur le scénario M0 de RTE (amendement n° 258 rectifié, juin 2025) [30].
@@ -192,7 +192,7 @@
 **Ceux qui veulent le garder ou le relancer** disent :
 - Le parc existant produit à environ 60 €/MWh [15], et selon RTE un système sans nouveaux réacteurs coûterait de l'ordre de 10 Md€ de plus par an [2].
 
-**Où les experts s'accordent / divergent.** Accord, dans les travaux de RTE : les scénarios gardant au moins 40 GW de nucléaire (N2, N03) peuvent coûter moins cher à long terme qu'un système 100 % renouvelable, et les renouvelables sont compétitifs [2] [17]. Débattu : la mise à jour de ce résultat avec les nouveaux devis (attendue fin 2026 [18]) et la valeur des hypothèses de long terme.
+**Où les experts s'accordent / divergent.** Accord, dans les travaux de RTE : les scénarios gardant au moins 40 GW de nucléaire (N2, N03) peuvent coûter moins cher à long terme qu'un système 100 % renouvelable, et les renouvelables sont compétitifs [2] [17]. Débattu : la mise à jour de ce résultat avec les nouveaux devis (RTE a publié un point d'étape le 2 décembre 2026 ; son analyse économique est prévue début 2027 [48]) et la valeur des hypothèses de long terme.
 
 ---
 
@@ -314,7 +314,7 @@
 **Débattu**
 - Le coût réel et le calendrier des EPR2, et la rentabilité du programme, inconnue selon la Cour [2].
 - La sûreté et le coût d'une prolongation au-delà de 60 ans [2] [18].
-- La comparaison des coûts une fois mis à jour les devis du nucléaire et les prix des renouvelables (étude de RTE attendue fin 2026) [18].
+- La comparaison des coûts une fois mis à jour les devis du nucléaire et les prix des renouvelables (point d'étape de RTE publié le 2 décembre 2026 ; analyse économique prévue début 2027) [48].
 - La sûreté du stockage géologique sur des centaines de milliers d'années et sa réversibilité [20].
 - Le poids du risque d'accident grave, très rare mais très coûteux [21].
 - La place à laisser à l'éolien et au solaire à côté du nucléaire (voir étude 014).
@@ -410,11 +410,14 @@ Sources consultées le 28 octobre 2026.
 43. Votons 2027, programme climat de David Lisnard [comparateur] — https://votons-2027.fr/candidats/lisnard/programme/climat ; Nouvelle Énergie, « Le programme de David Lisnard » (aucune mesure énergie au 28/10/2026) — https://www.unenouvelleenergie.fr/notre-programme/
 44. Reporterre, « Présidentielle : la surenchère pronucléaire moquée par des écolos », mars 2022 ; Futura-Sciences, « Élection présidentielle 2022 et nucléaire : qui est pour, qui est contre ? » [sources secondaires, extraits de recherche] — https://reporterre.net/Presidentielle-la-surenchere-pronucleaire-moquee-par-des-ecolos ; https://www.futura-sciences.com/planete/actualites/environnement-election-presidentielle-2022-nucleaire-pour-97585/
 45. L'Info durable (AFP), « Feuille de route énergétique : Marine Le Pen met en garde Lecornu contre "une lourde faute" », 09/02/2026 — https://www.linfodurable.fr/feuille-de-route-energetique-marine-le-pen-met-en-garde-lecornu-contre-une-lourde-faute-54453
+46. EDF, « EDF salue les orientations définies dans le cadre du sixième Conseil de politique nucléaire », 08/12/2026 — https://www.edf.fr/groupe-edf/espaces-dedies/journalistes/tous-les-communiques-de-presse/edf-salue-les-orientations-definies-dans-le-cadre-du-sixieme-conseil-de-politique-nucleaire
+47. EDF, « Le Conseil d'administration d'EDF autorise la décision finale d'investissement pour les six premiers réacteurs du programme EPR2 et le lancement des études pour les huit réacteurs supplémentaires », 10/12/2026 — https://www.edf.fr/groupe-edf/espaces-dedies/journalistes/tous-les-communiques-de-presse/le-conseil-d-administration-d-edf-autorise-la-decision-finale-d-investissement-pour-les-six-premiers-reacteurs-du-programme-epr2-et-le-lancement-des-etudes-pour-les-huit-reacteurs
+48. RTE, « Actualisation des Futurs énergétiques 2050 : de nouvelles perspectives pour le système électrique français », 04/12/2026 (point d'étape publié le 02/12/2026) — https://www.rte-france.com/actualites/2026-12-04-actualisation-futurs-energetiques
 
 ### Limites de cette étude (à traiter par l'auteur)
 - Le décret n° 2026-76 a été lu sans son annexe ; les objectifs nucléaires viennent du dossier de presse du gouvernement [10].
 - Le rapport complet de l'ASNR et l'inventaire de l'Andra n'ont pas été ouverts ; leurs chiffres viennent de documents de synthèse et de dépêches AFP [14] [19] [20].
-- Les coûts des scénarios de RTE datent de 2021 et ne tiennent pas compte des nouveaux devis ; RTE publie sa mise à jour fin 2026 [18].
+- Les coûts des scénarios de RTE datent de 2021 et ne tiennent pas compte des nouveaux devis ; RTE a publié un point d'étape de sa mise à jour le 2 décembre 2026, et son analyse économique est prévue début 2027 [48].
 - Aucun coût de production des renouvelables par MWh n'est donné : RTE déconseille de comparer les technologies sur ce seul critère [18], et aucune source primaire récente n'a été ouverte.
 - Le statut au 28/10/2026 de la décision finale d'investissement des EPR2, de la décision de la Commission européenne et du décret Cigéo n'a pas pu être confirmé par une source de fin octobre.
 - Plusieurs positions reposent sur des porte-parole de parti (Philippe, Attal), des comparateurs (Glucksmann, Lisnard) ou des programmes de 2022 (Le Pen, Zemmour, Roussel).

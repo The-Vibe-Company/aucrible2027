@@ -10,7 +10,7 @@ video: { url: "https://kfhyualtffrsrkll.public.blob.vercel-storage.com/videos/02
 contexte:
   - "En 2025, les 57 réacteurs du pays ont produit 68 % de l'électricité française ; les plus anciens tournent depuis 1978."
   - "La programmation de l'énergie de février 2026 prévoit de les faire durer 50 ou 60 ans et de construire six nouveaux réacteurs, appelés EPR2, le premier vers 2038."
-  - "Leur devis atteint 72,8 milliards d'euros aux prix de 2020 et EDF doit décider fin 2026 de les construire ; le stockage profond des déchets les plus radioactifs a reçu en août 2026 un avis favorable, avec réserves, de l'enquête publique et attend son autorisation."
+  - "Leur devis atteint 72,8 milliards d'euros aux prix de 2020 ; le conseil d'administration d'EDF a autorisé le 10 décembre 2026 la décision finale d'investissement pour les construire, sous condition de l'autorisation de la Commission européenne (EDF, 10/12/2026) ; le stockage profond des déchets les plus radioactifs a reçu en août 2026 un avis favorable, avec réserves, de l'enquête publique et attend son autorisation."
 chiffres:
   - valeur: "68 %"
     legende: "de l'électricité produite en France vient du nucléaire, en 2025"
@@ -181,7 +181,7 @@ reportage:
     etapes:
       - { quand: "En 2022", valeur: "52 milliards €" }
       - { quand: "Fin 2025", valeur: "73 milliards €" }
-    chute: "Les devis sont aux prix de 2020, hors intérêts. EDF doit décider fin 2026 de les construire, avec un prêt de l'État pour 60 %."
+    chute: "Les devis sont aux prix de 2020, hors intérêts. Le conseil d'administration d'EDF a autorisé le 10 décembre 2026 la décision finale d'investissement pour les construire, sous condition de l'autorisation de la Commission européenne, avec un prêt de l'État pour 60 % (EDF, 10/12/2026)."
     source: "Cour des comptes, 2025 ; EDF, 2025 ; Élysée, 2026"
   leviers:
     # § 1.2 et 4, [2] [10] [28]. Les quatre options de la fiche, à égalité, chaque détail suivant l'« implique » de son
