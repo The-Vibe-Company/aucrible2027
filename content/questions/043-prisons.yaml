@@ -35,12 +35,12 @@ options:
   - id: A
     libelle: Interdire de dépasser les places
     implique: "La loi fixe un plafond par prison : quand elle est pleine, chaque nouvelle entrée oblige à faire sortir, sous bracelet ou avec un suivi, un condamné proche de la fin de sa peine."
-    defenseurs: "Condamnée en 2020 par la Cour européenne des droits de l'homme, la France laisse 8 347 détenus dormir au sol : seule une règle obligatoire garantit un lit à chacun, car les places ne rattrapent pas le nombre de détenus."
+    defenseurs: "Condamnée en 2020 par la Cour européenne des droits de l'homme, la France laissait 9 484 détenus dormir au sol au 1er décembre 2026 (ministère de la Justice) : seule une règle obligatoire garantit un lit à chacun, car les places ne rattrapent pas le nombre de détenus."
     critiques: "La peine dépendrait des places libres et non de la décision du juge, des condamnés sortiraient avant la fin de leur peine, et deux condamnés à la même peine ne la feraient pas de la même façon."
     axes: { societe: -2 }
     detail:
       chiffrage:
-        texte: "Aucun chiffrage n'a été trouvé. Un plafond toucherait d'abord les maisons d'arrêt, qui comptent 63 151 détenus pour 35 863 places."
+        texte: "Aucun chiffrage n'a été trouvé. Un plafond toucherait d'abord les maisons d'arrêt, qui comptaient 64 653 détenus pour 36 014 places au 1er décembre 2026 (ministère de la Justice)."
         source: { organisme: "Ministère de la Justice", annee: 2026 }
       defenseurs:
         - texte: "Les places ne rattraperont pas le nombre de détenus : en dix ans, les prisons ont gagné 4 761 places et 21 767 détenus."
@@ -101,7 +101,7 @@ options:
   - id: D
     libelle: Construire et faire purger les peines en prison
     implique: "On construit bien au-delà du plan actuel, et les peines de prison ferme se font en prison : fin de l'aménagement automatique des courtes peines et des réductions de peine automatiques."
-    defenseurs: "Une peine prononcée doit être exécutée : 17 400 condamnés à de la prison ferme font aujourd'hui leur peine hors de la prison, et la sanction perd son sens si elle dépend des places."
+    defenseurs: "Une peine prononcée doit être exécutée : au 1er décembre 2026, 18 016 condamnés à de la prison ferme faisaient leur peine hors de la prison (ministère de la Justice), et la sanction perd son sens si elle dépend des places."
     critiques: "Le plan lancé en 2018 avait livré 35 % de ses places en 2025, pour un coût passé de 3,9 à 5,7 milliards d'euros, et enfermer plus de courtes peines remplirait encore des prisons pleines."
     axes: { societe: 2 }
     detail:
@@ -117,7 +117,7 @@ options:
       critiques:
         - texte: "Aucun plan de construction n'a été tenu : celui de 2011 n'a livré que 32 % des places annoncées."
           source: { organisme: "Cour des comptes", annee: 2025 }
-        - texte: "Les maisons d'arrêt, où vont les courtes peines, sont déjà occupées à 176 % : y enfermer plus de monde les remplirait encore."
+        - texte: "Les maisons d'arrêt, où vont les courtes peines, étaient déjà occupées à 179,5 % au 1er décembre 2026 (ministère de la Justice) : y enfermer plus de monde les remplirait encore."
           source: { organisme: "Ministère de la Justice", annee: 2026 }
         - texte: "La surpopulation nourrit la violence et la récidive, en regroupant des détenus d'un même réseau."
 pourAllerPlusLoin:
