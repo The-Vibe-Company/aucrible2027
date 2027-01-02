@@ -35,6 +35,19 @@ Au **1er septembre 2026** (ministère de la Justice, mesure mensuelle de l'incar
 
 - **Où est la surpopulation** : les maisons d'arrêt comptent 63 151 détenus pour 35 863 places, et **27 329 des 28 241 détenus en surnombre** ; 122 des 133 maisons d'arrêt ou quartiers sont à 120 % ou plus. Les centres de détention (longues peines) sont à 99,9 % et les maisons centrales à 96,2 % [1]. Par région pénitentiaire, la densité va de 117,6 % (Strasbourg) à 163,5 % (Paris) [1].
 - **Au 1er octobre 2026** : 89 400 détenus en France hors Nouvelle-Calédonie et Polynésie française, **90 900** en les comptant, soit **+7 % en un an** ; 2 800 condamnés sont libérables dans le mois ; 28 500 détenus sont condamnés pour homicide volontaire, viol, agression sexuelle ou faits de violence ; **17 400 condamnés exécutent une peine de prison ferme hors d'un établissement** (bracelet, placement extérieur) [2]. (L'étude 005 parle de 89 400 détenus « hors outre-mer » : la source dit hors collectivités d'outre-mer, Nouvelle-Calédonie et Polynésie.)
+
+Au **1er décembre 2026** (ministère de la Justice, mesure mensuelle de l'incarcération) [22] :
+
+| Indicateur | 1er déc. 2026 |
+|---|---|
+| Personnes détenues | **91 606** |
+| Places opérationnelles | **63 481** |
+| Densité en maisons d'arrêt (hors places mineurs) | **179,5 %** |
+| Matelas au sol | **9 484** |
+| Personnes détenues en maisons d'arrêt | **64 653** |
+| Places en maisons d'arrêt | **36 014** |
+| Condamnés à de la prison ferme exécutant leur peine hors de la prison | **18 016** |
+
 - **Dix ans d'évolution** (même source, chaque 1er septembre) [1] :
 
 | 1er septembre | Détenus | Places | Surnombre | Matelas au sol |
@@ -363,3 +376,4 @@ Options de la fiche : **A** interdire de dépasser les places ; **B** punir dava
     - Attal : Europe 1, « La France en face », 26/11/2025 : https://www.europe1.fr/politique/en-direct-la-france-en-face-suivez-linterview-de-gabriel-attal-dans-notre-nouveau-rendez-vous-872843
 20. LCP, « Surpopulation carcérale : Darmanin revendique une accélération des expulsions de détenus étrangers » (relevé par une recherche, non ouvert) : https://lcp.fr/actualites/surpopulation-carcerale-darmanin-revendique-une-acceleration-des-expulsions-de-detenus
 21. Conseil de l'Europe et université de Lausanne, statistiques pénales SPACE I 2025 (rapport non ouvert ; chiffres relevés dans la presse) : https://wp.unil.ch/space/files/2026/05/260518_rapport-space-i-2025.pdf
+22. Ministère de la Justice, « Mesure de l'incarcération, indicateurs clés au 1er décembre 2026 » (publiée le 31/12/2026) : https://www.justice.gouv.fr/sites/default/files/2026-12/mesure_mensuelle_2612.pdf
