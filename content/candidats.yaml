@@ -50,7 +50,7 @@
   parti: Les Écologistes
   initiales: MT
   photo: { auteur: "Selbymay", licence: "CC BY 4.0", page: "https://commons.wikimedia.org/wiki/File:Huma2023MarineTondelier_(cropped).jpg" }
-  statut: { etat: Candidature déclarée, suite: "accord de coalition avec LFI ; les adhérents votent du 10 au 13 décembre 2026 entre sa candidature et le ralliement à Jean-Luc Mélenchon" }
+  retrait: { date: "2026-12-13", soutien: melenchon, accord: feminin }
 - id: roussel
   nom: Fabien Roussel
   parti: PCF
