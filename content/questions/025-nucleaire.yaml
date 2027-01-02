@@ -26,7 +26,7 @@ options:
     libelle: "Sortir progressivement du nucléaire"
     implique: "Plus de nouveaux réacteurs (ni EPR2 ni petits réacteurs) et fermeture des réacteurs actuels au fil des années, sur une vingtaine d'années pour les uns, jusqu'à une électricité 100 % renouvelable en 2050 pour les autres."
     defenseurs: "On supprime le risque d'accident et les nouveaux déchets, dangereux des centaines de milliers d'années ; en 2021, le gestionnaire du réseau a jugé possible une électricité 100 % renouvelable en 2050, et le devis des six réacteurs prévus a augmenté de 41 % depuis 2022, à prix constants."
-    critiques: "Selon la même étude de 2021, que le gestionnaire du réseau met à jour fin 2026, se passer de nouveaux réacteurs coûterait environ 10 milliards d'euros de plus par an vers 2060 et demanderait de construire les renouvelables plus vite que les pays européens les plus rapides ; l'Allemagne, sortie en 2023, a tiré 38 % de son électricité du charbon et du gaz en 2025."
+    critiques: "Selon la même étude de 2021, dont le gestionnaire du réseau a publié une actualisation partielle le 2 décembre 2026 (RTE, 04/12/2026), se passer de nouveaux réacteurs coûterait environ 10 milliards d'euros de plus par an vers 2060 et demanderait de construire les renouvelables plus vite que les pays européens les plus rapides ; l'Allemagne, sortie en 2023, a tiré 38 % de son électricité du charbon et du gaz en 2025."
     detail:
       chiffrage:
         texte: "Selon une étude de 2021, une électricité sans nouveaux réacteurs coûterait 71 à 80 milliards d'euros par an vers 2060, contre 59 à 66 avec. Cette étude est en cours de mise à jour."

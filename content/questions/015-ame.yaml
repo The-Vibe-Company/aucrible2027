@@ -47,8 +47,8 @@ options:
       critiques:
         - texte: "La dépense grimpe vite : 68,5 % de plus en dix ans, de 2014 à 2024."
           source: { organisme: "Sénat", annee: 2025 }
-        - texte: "Le budget voté ne suffit jamais : il a manqué 177 millions d'euros en 2025."
-          source: { organisme: "Sénat", annee: 2025 }
+        - texte: "Le budget voté ne suffit jamais : il a manqué 202 millions d'euros pour l'AME de droit commun en 2025."
+          source: { organisme: "Sénat", document: "Rapport sur le projet de loi de finances 2027, Santé", annee: 2026 }
         - texte: "Ouvrir tous les soins dès l'entrée rendrait l'aide encore plus large que chez nos voisins, qui couvrent en général moins de soins."
   - id: B
     libelle: "Garder l'AME en durcissant ses conditions"
@@ -58,7 +58,7 @@ options:
     axes: { societe: 1 }
     detail:
       chiffrage:
-        texte: "Les sénateurs favorables à des conditions plus dures en attendent 138 à 275 millions d'euros d'économie en écartant l'extrait d'acte de naissance des justificatifs, et 200 millions de plus avec l'accord préalable pour tous."
+        texte: "Les sénateurs favorables à des conditions plus dures attendaient en 2025 138 à 275 millions d'euros d'économie en écartant l'extrait d'acte de naissance des justificatifs (mesure prise par le décret du 6 février 2026), et 200 millions de plus avec l'accord préalable pour tous."
         source: { organisme: "Sénat", annee: 2025 }
       defenseurs:
         - texte: "Les justificatifs sont trop faciles à fournir : en Guyane, 41 % des demandeurs présentaient un simple extrait d'acte de naissance, sans photo."
